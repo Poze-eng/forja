@@ -1,0 +1,540 @@
+/* ============================================================
+   FORJA v1.2.2-RC1 — Patch visual ADITIVO (polimento final)
+   Carregado DEPOIS de styles-v1.2.1.css.
+   Regra: SOMENTE refinamentos. Nao remove regras anteriores.
+   Foco:
+     - Frase motivacional compacta (overflow corrigido)
+     - Bloco "Sua evolucao" mais denso
+     - Gradiente progressivo de consistencia (5 faixas)
+     - Calendar shortcut sem "Ver mais", clicavel inteiro
+     - Modal de detalhes do dia / ultimo treino
+     - Treino: bloqueio visual antes de Iniciar
+     - Descanso: bloqueio visual da proxima serie
+     - Cooldown notice colapsavel
+     - Popup de conquistas com 2 botoes (fechar / ver galeria)
+     - Foto de perfil: previa em modal antes de salvar
+     - Medidas: lembrete semanal de check-in
+     - Billing: diferenciacao visual FREE / PRO / PRO+
+   ============================================================ */
+
+/* ---------- 1. Frase motivacional: container premium, discreto, com aspas corretas ---------- */
+.daily-quote {
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-left: 2px solid rgba(255,140,40,.55);
+  background: transparent;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 0;
+  color: var(--text-secondary, #a1a1aa);
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.4;
+  max-width: 100%;
+  /* clamp para evitar quebras enormes */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+.daily-quote::before {
+  content: "“";
+  margin-right: 3px;
+  color: var(--accent-2, #ff8533);
+  font-size: 18px;
+  vertical-align: -2px;
+  font-family: var(--font-display, serif);
+  font-style: normal;
+}
+.daily-quote::after {
+  content: "”";
+  margin-left: 2px;
+  color: var(--accent-2, #ff8533);
+  font-size: 18px;
+  vertical-align: -2px;
+  font-family: var(--font-display, serif);
+  font-style: normal;
+}
+
+/* ---------- 2. "Sua Evolucao": altura reduzida, layout em linha ---------- */
+.progression-card {
+  padding: 14px 16px;
+}
+.progression-card .progression-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.progression-card .progression-metric .big {
+  font-size: 22px;
+  line-height: 1.1;
+  font-weight: 800;
+  font-family: var(--font-mono, monospace);
+}
+.progression-card .progression-metric .big.up    { color: #6ee7a8; }
+.progression-card .progression-metric .big.down  { color: #ff8a8a; }
+.progression-card .progression-metric .big.neutral { color: var(--text, #f5f5f7); }
+.progression-card .progression-metric .unit {
+  font-size: 12px;
+  color: var(--text-tertiary, #6b6b73);
+}
+.progression-card .row-between { margin-top: 10px !important; }
+.progression-card .t-h3 { font-size: 14px; }
+.progression-card .progress { margin-top: 8px; height: 4px; }
+
+/* ---------- 3. Gradiente progressivo (5 faixas) ----------
+   Mantém as classes is-red / is-amber / is-green legadas (compat),
+   adiciona duas faixas intermediarias: is-red-orange e is-amber-green.
+   E novo helper .is-grad-XX (XX em incrementos de 5) para casos
+   onde inline-style nao é viavel.
+*/
+.is-red-orange,
+.mw-cell.is-red-orange { background: rgba(245, 101, 39, .18); border-color: rgba(245, 101, 39, .38); color: #ffd1b8; }
+.is-amber-green,
+.mw-cell.is-amber-green { background: rgba(163, 196, 56, .18); border-color: rgba(163, 196, 56, .38); color: #e1efb1; }
+
+.progress.is-red       > .bar { background: #ef4444; }
+.progress.is-red-orange > .bar { background: linear-gradient(90deg,#ef4444,#f56527); }
+.progress.is-amber     > .bar { background: #f59e0b; }
+.progress.is-amber-green > .bar { background: linear-gradient(90deg,#f59e0b,#a3c438); }
+.progress.is-green     > .bar { background: #22c55e; }
+
+/* pct text colors */
+.pct.is-red          { color: #ef4444 !important; }
+.pct.is-red-orange   { color: #f56527 !important; }
+.pct.is-amber        { color: #f59e0b !important; }
+.pct.is-amber-green  { color: #a3c438 !important; }
+.pct.is-green        { color: #22c55e !important; }
+
+/* Calendar cells extended bands */
+.cal-cell.is-red-orange  { background: rgba(245,101,39,.15); border-color: rgba(245,101,39,.35); }
+.cal-cell.is-amber-green { background: rgba(163,196,56,.15); border-color: rgba(163,196,56,.35); }
+
+/* Ring stroke por banda (preserva fallback existente) */
+.idx.ring[data-ring-band="red-orange"] svg circle:last-child { stroke: #f56527 !important; }
+.idx.ring[data-ring-band="amber-green"] svg circle:last-child { stroke: #a3c438 !important; }
+
+/* ---------- 4. Calendar shortcut: remover Ver mais, hover/active feedback ---------- */
+.card.tappable[data-action="goto-calendar"] {
+  cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.card.tappable[data-action="goto-calendar"]:hover {
+  border-color: rgba(255,107,26,.35);
+  transform: translateY(-1px);
+}
+.card.tappable[data-action="goto-calendar"]:active { transform: translateY(0); }
+
+/* ---------- 5. Modal generico (forja-modal v2) — para detalhe de dia, ultimo treino, foto prévia ---------- */
+.forja-modal-v2 {
+  position: fixed; inset: 0;
+  z-index: 10020;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity .22s ease;
+  padding: 20px;
+}
+.forja-modal-v2.open { opacity: 1; pointer-events: auto; }
+.forja-modal-v2 .forja-modal-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.forja-modal-v2 .forja-modal-card {
+  position: relative;
+  z-index: 1;
+  width: min(560px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #1a1a20, #101015);
+  border: 1px solid var(--border, #2a2a30);
+  border-radius: 18px;
+  padding: 20px 18px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.55);
+  transform: scale(.96);
+  transition: transform .22s cubic-bezier(.2,1.4,.4,1);
+}
+.forja-modal-v2.open .forja-modal-card { transform: scale(1); }
+.forja-modal-v2 .modal-close {
+  position: absolute;
+  top: 10px; right: 10px;
+  background: transparent;
+  border: 0;
+  font-size: 20px;
+  color: var(--text-secondary, #a1a1aa);
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.forja-modal-v2 .modal-close:hover { background: rgba(255,255,255,.06); color: var(--text); }
+
+/* Exercicio item dentro do modal de ultimo treino */
+.lt-ex-row {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border, #2a2a30);
+}
+.lt-ex-row:last-child { border-bottom: 0; }
+.lt-ex-row strong { font-size: 14px; }
+.lt-ex-sets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.lt-ex-sets .set-chip {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--bg-3, #1f1f24);
+  border: 1px solid var(--border, #2a2a30);
+  color: var(--text-secondary, #a1a1aa);
+}
+
+/* ---------- 6. Treino: bloqueio visual ANTES de Iniciar ---------- */
+.page[data-workout-locked="true"] .ex-card .ex-set-row input,
+.page[data-workout-locked="true"] .ex-card .ex-set-row button.check-btn {
+  pointer-events: none;
+  opacity: .45;
+  filter: grayscale(.4);
+}
+.page[data-workout-locked="true"] .ex-card .ex-set-row::after {
+  content: "🔒";
+  font-size: 11px;
+  opacity: .55;
+  margin-left: 4px;
+}
+
+/* Banner de bloqueio sutil */
+.workout-locked-banner {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.04);
+  border: 1px dashed var(--border, #2a2a30);
+  color: var(--text-secondary, #a1a1aa);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.workout-locked-banner::before {
+  content: "🔒";
+  font-size: 16px;
+}
+
+/* ---------- 7. Descanso obrigatorio: bloqueio da proxima serie ---------- */
+.page[data-resting="true"] .ex-card .ex-set-row:not(.done) input,
+.page[data-resting="true"] .ex-card .ex-set-row:not(.done) button.check-btn {
+  pointer-events: none;
+  opacity: .4;
+  filter: grayscale(.5);
+}
+
+/* Rest timer visual reforco */
+.rest-timer {
+  /* preserve original layout, just polish */
+  z-index: 9000;
+}
+.rest-timer .time {
+  font-weight: 800;
+  font-size: 18px;
+  font-family: var(--font-mono, monospace);
+}
+
+/* ---------- 8. Treino: layout premium — espacamento, hierarquia ---------- */
+.workout-hero .day-name {
+  font-size: 24px;
+  line-height: 1.15;
+  margin: 6px 0 8px;
+}
+.workout-hero .focus-row { gap: 6px; flex-wrap: wrap; }
+.workout-hero .workout-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+.workout-hero .workout-meta .mini {
+  text-align: center;
+  padding: 8px 6px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border, #2a2a30);
+}
+.workout-hero .workout-meta .mini strong {
+  display: block;
+  font-size: 18px;
+  font-family: var(--font-mono, monospace);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.workout-hero .workout-meta .mini span {
+  font-size: 11px;
+  color: var(--text-tertiary, #6b6b73);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.ex-card { transition: border-color .15s ease, box-shadow .15s ease; }
+.ex-card.expanded {
+  border-color: rgba(255,107,26,.35);
+  box-shadow: 0 4px 18px rgba(0,0,0,.25);
+}
+.ex-set-row.compact {
+  display: grid;
+  grid-template-columns: 36px 1fr 1fr 1fr 40px;
+  gap: 6px;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255,255,255,.02);
+  margin-bottom: 6px;
+}
+.ex-set-row.compact.done {
+  grid-template-columns: 36px 1fr 28px;
+  background: rgba(34,197,94,.06);
+  border: 1px solid rgba(34,197,94,.18);
+}
+.ex-set-row.compact input {
+  width: 100%;
+  font-size: 13px;
+  text-align: center;
+}
+.ex-set-row.compact .set-num {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+.ex-set-row.compact .set-num.done { color: var(--success, #22c55e); }
+.ex-set-row.compact .set-summary {
+  font-size: 13px;
+  color: var(--text-secondary, #a1a1aa);
+}
+.ex-set-row.compact .check-btn {
+  width: 36px; height: 32px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1;
+}
+.ex-set-row.compact .check-btn.done {
+  background: rgba(34,197,94,.18);
+  color: #6ee7a8;
+  border: 0;
+}
+
+/* ---------- 9. Cooldown notice: colapsavel ---------- */
+.cooldown-notice {
+  position: relative;
+  transition: max-height .22s ease, padding .22s ease, opacity .22s ease;
+  overflow: hidden;
+  max-height: 320px;
+}
+.cooldown-notice .cooldown-toggle {
+  position: absolute;
+  top: 6px; right: 8px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  opacity: .7;
+}
+.cooldown-notice .cooldown-toggle:hover { background: rgba(255,255,255,.08); opacity: 1; }
+.cooldown-notice.is-collapsed {
+  max-height: 38px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.cooldown-notice.is-collapsed > *:not(.cooldown-toggle):not(.cooldown-collapsed-label) { display: none; }
+.cooldown-notice .cooldown-collapsed-label {
+  display: none;
+  font-weight: 600;
+  font-size: 13px;
+}
+.cooldown-notice.is-collapsed .cooldown-collapsed-label { display: inline-block; }
+
+/* ---------- 10. Popup de conquista: duas acoes (Fechar / Ver Galeria) ---------- */
+.achv-popup-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.achv-popup-actions .btn { min-width: 130px; }
+/* Esconde botao legado quando o novo container existe (fallback) */
+.achv-popup-card .achv-popup-actions ~ .achv-popup-close { display: none; }
+
+/* ---------- 11. Galeria: scroll suave + categoria ---------- */
+.achv-gallery-list { scroll-behavior: smooth; }
+.achv-gallery-categories {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  margin-bottom: 4px;
+}
+.achv-gallery-categories .cat-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-3, #1f1f24);
+  border: 1px solid var(--border, #2a2a30);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary, #a1a1aa);
+  cursor: pointer;
+  user-select: none;
+}
+.achv-gallery-categories .cat-chip.active {
+  background: rgba(255,107,26,.18);
+  border-color: rgba(255,107,26,.45);
+  color: #ffb480;
+}
+.achv-gallery-summary {
+  font-size: 12px;
+  color: var(--text-tertiary, #6b6b73);
+  margin-top: 4px;
+}
+
+/* ---------- 12. Foto previa: usa forja-modal-v2 acima ---------- */
+.photo-preview-modal .preview-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  max-width: 280px;
+  margin-inline: auto;
+  overflow: hidden;
+  background: var(--bg-3, #1f1f24);
+  border: 1px solid var(--border, #2a2a30);
+  position: relative;
+}
+.photo-preview-modal .preview-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform-origin: center;
+  transition: transform .12s ease;
+}
+.photo-preview-modal .preview-hint {
+  font-size: 12px;
+  color: var(--text-tertiary, #6b6b73);
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* ---------- 13. Medidas: check-in semanal (visual mais leve) ---------- */
+.check-in-weekly {
+  padding: 14px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(59,130,246,.10), transparent);
+  border: 1px solid rgba(59,130,246,.28);
+  margin-top: 16px;
+}
+.check-in-weekly h3 { margin: 0; font-size: 15px; }
+.check-in-weekly .ci-subtitle {
+  font-size: 12px;
+  color: var(--text-secondary, #a1a1aa);
+  margin-top: 2px;
+}
+.check-in-weekly .ci-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.check-in-weekly .ci-status {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: #93b8ff;
+}
+
+/* ---------- 14. Billing: diferenciacao visual FREE / PRO / PRO+ ---------- */
+.billing-card { position: relative; transition: transform .15s ease, box-shadow .15s ease; }
+.billing-card:hover { transform: translateY(-2px); }
+
+/* FREE — visual basico, sem brilho */
+.billing-card[class*="is-current"]:not(.highlight):not(.is-pro-plus) {
+  border-color: var(--border, #2a2a30);
+}
+/* Highlight do FREE atual */
+.billing-card.is-tier-free {
+  background: var(--bg-2, #18181c);
+}
+.billing-card.is-tier-free .billing-card-head h2 { color: var(--text-secondary, #a1a1aa); }
+
+/* PRO — destaque com brand */
+.billing-card.is-tier-pro {
+  border-color: rgba(255,107,26,.45);
+  background: linear-gradient(180deg, rgba(255,107,26,.06), var(--bg-2, #18181c));
+}
+.billing-card.is-tier-pro .billing-card-head h2 { color: var(--accent-2, #ff8533); }
+
+/* PRO+ — visual premium dourado */
+.billing-card.is-tier-pro-plus {
+  border: 1px solid rgba(255,200,80,.55);
+  background:
+    linear-gradient(180deg, rgba(255,200,80,.10), rgba(255,107,26,.06) 60%, var(--bg-2, #18181c));
+  box-shadow: 0 0 0 1px rgba(255,200,80,.18), 0 18px 40px rgba(255,170,40,.08);
+}
+.billing-card.is-tier-pro-plus .billing-card-head h2 {
+  background: linear-gradient(90deg, #ffd76d, #ff8533);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.billing-card.is-tier-pro-plus::before {
+  content: "★";
+  position: absolute;
+  top: 10px; right: 12px;
+  font-size: 18px;
+  color: #ffd76d;
+  filter: drop-shadow(0 0 6px rgba(255,200,80,.6));
+}
+.billing-card.is-tier-pro-plus .billing-badge {
+  background: linear-gradient(90deg, #ffd76d, #ff8533);
+  color: #1a1208;
+  border: 0;
+}
+
+/* ---------- 15. Responsividade: garantir nao overflow ---------- */
+@media (max-width: 380px) {
+  .workout-hero .workout-meta { grid-template-columns: 1fr 1fr; }
+  .workout-hero .workout-meta .mini:nth-child(3) { grid-column: span 2; }
+  .ex-set-row.compact { grid-template-columns: 32px 1fr 1fr 1fr 36px; gap: 4px; }
+  .progression-card .progression-metric .big { font-size: 20px; }
+  .billing-card { padding: 14px; }
+  .daily-quote { font-size: 12.5px; }
+  .last-session-compact { gap: 6px; }
+  .last-session-compact .lsc-chip { font-size: 11px; padding: 3px 8px; }
+}
+
+/* Evita textos extrapolando bordas em telas largas tambem */
+.page, .page-dashboard, .page-billing { max-width: 100%; overflow-x: clip; }
+.card { word-wrap: break-word; }
+
+/* ---------- 16. Last session: clicavel ---------- */
+.last-session-compact { cursor: default; }
+.card.lsc-host { cursor: pointer; transition: border-color .15s ease, transform .15s ease; }
+.card.lsc-host:hover { border-color: rgba(255,107,26,.30); transform: translateY(-1px); }
+.card.lsc-host:active { transform: translateY(0); }
+.card.lsc-host .lsc-cta { pointer-events: none; opacity: .8; }
+
+/* ---------- 17. i18n consistency — pequena guarda contra mistura visual ---------- */
+[lang] .t-eyebrow { font-variant: small-caps; }
+
+/* ---------- 18. Reduce motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .billing-card, .card.tappable[data-action="goto-calendar"], .card.lsc-host,
+  .forja-modal-v2 .forja-modal-card { transition: none !important; transform: none !important; }
+}

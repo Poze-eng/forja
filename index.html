@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="FORJA — Veja sua evolução acontecer. Treino, progressão e força em um único app.">
+  <meta name="theme-color" content="#ff6b1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FORJA">
+
+  <link rel="manifest" href="./public/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./public/icons/icon-192.png">
+  <link rel="icon" type="image/png" href="./public/icons/favicon-32.png">
+
+  <title>FORJA — Veja sua evolução acontecer</title>
+  <meta name="forja-version" content="1.2.2-RC2.14">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("forja:theme");
+      document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
+    } catch (_) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/ui/styles.css">
+  <link rel="stylesheet" href="./src/ui/styles-v1.2.0.css">
+  <link rel="stylesheet" href="./src/ui/styles-v1.2.1.css">
+  <link rel="stylesheet" href="./src/ui/styles-v1.2.2.css">
+  <!-- V1.2.2-RC2 — patch aditivo: drawer de perfil, FAB, save suave, progresso -->
+  <link rel="stylesheet" href="./src/ui/styles-v1.2.2-rc2.css">
+  <link rel="stylesheet" href="./src/ui/styles-v1.2.2-rc2.6.css">
+  <link rel="stylesheet" href="./src/ui/styles-v1.2.2-rc2.7.css">
+  <link rel="stylesheet" href="./src/ui/styles-v1.2.2-rc2.8.css">
+  <link rel="stylesheet" href="./src/ui/styles-v1.2.2-rc2.11.css">
+  <link rel="stylesheet" href="./src/ui/styles-v1.2.2-rc2.12.css">
+  <link rel="stylesheet" href="./src/ui/styles-v1.2.2-rc2.13.css">
+  <link rel="stylesheet" href="./src/ui/styles-v1.2.2-rc2.14.css">
+</head>
+<body>
+  <noscript style="padding:24px;display:block;color:#fff">Ative o JavaScript para usar a FORJA.</noscript>
+  <div id="app"></div>
+
+  <!-- Libs externas -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Config -->
+  <script src="./config/app-config.js"></script>
+
+  <!-- Core -->
+  <script src="./src/core/utils.js"></script>
+  <!-- V1.2.2-RC1: helpers aditivos (pctBand, pctGradientColor, Forja.modal) -->
+  <script src="./src/core/rc1-helpers.js"></script>
+  <script src="./src/core/store.js"></script>
+  <script src="./src/core/analytics.js"></script>
+
+  <!-- i18n (V1.1.1 P9) — core + dicionários (stub-level) -->
+  <script src="./src/i18n/i18n-core.js"></script>
+  <script src="./src/i18n/pt-BR.js"></script>
+  <script src="./src/i18n/en-US.js"></script>
+  <script src="./src/i18n/es-ES.js"></script>
+
+  <!-- Data -->
+  <script src="./src/data/wger-catalog.js"></script>
+  <script src="./src/data/exercise-media-loader.js"></script>
+  <script src="./src/data/nutrition-recipes.js"></script>
+  <script src="./src/data/nutrition-training-recipes.js"></script>
+  <script src="./src/data/local-repository.js"></script>
+  <script src="./src/data/supabase-repository.js"></script>
+
+  <!-- V1.2.1-beta.1: frases motivacionais (aditivo) -->
+  <script src="./src/domain/motivational-quotes.js"></script>
+
+  <!-- Domain -->
+  <script src="./src/domain/workout-engine.js"></script>
+  <script src="./src/domain/progress-engine.js"></script>
+  <script src="./src/domain/gamification.js"></script>
+  <!-- V1.2.2-RC1: catalogo estendido de conquistas (aditivo, push em BADGES) -->
+  <script src="./src/domain/badges-extended.js"></script>
+
+  <!-- UI Kit + Router -->
+  <script src="./src/ui/components/ui-kit.js"></script>
+  <script src="./src/ui/components/achievement-popup.js"></script>
+  <script src="./src/ui/components/achievement-gallery.js"></script>
+  <!-- V1.2.2-RC2 — Painel de Perfil (drawer). Depende de settings.js,
+       carregado abaixo; o drawer so e usado apos o boot. -->
+  <script src="./src/ui/components/profile-drawer.js"></script>
+  <script src="./src/ui/components/notification-center.js"></script>
+  <script src="./src/ui/router.js"></script>
+
+  <!-- Screens -->
+  <script src="./src/ui/screens/auth.js"></script>
+  <script src="./src/ui/screens/onboarding.js"></script>
+  <script src="./src/ui/screens/dashboard.js"></script>
+  <script src="./src/ui/screens/workout.js"></script>
+  <script src="./src/ui/screens/progress.js"></script>
+  <script src="./src/ui/screens/calendar.js"></script>
+  <script src="./src/ui/screens/history.js"></script>
+  <script src="./src/ui/screens/library.js"></script>
+  <script src="./src/ui/screens/nutrition.js"></script>
+  <script src="./src/ui/screens/billing.js"></script>
+  <script src="./src/ui/screens/settings.js"></script>
+  <script src="./src/ui/screens/notifications.js"></script>
+  <script src="./src/ui/screens/admin.js"></script>
+
+  <!-- Personal Panel (web) -->
+  <script src="./src/ui/personal/personal.js"></script>
+
+  <!-- Render + Bootstrap -->
+  <script src="./src/ui/render.js"></script>
+  <script src="./src/main.js"></script>
+
+  <!-- Service Worker (PWA) -->
+  <script>
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", () => {
+        const localHost = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+        const requestedMode = new URLSearchParams(location.search).get("mode") || window.ForjaConfig?.mode;
+        const localSimulation = localHost && ["local", "mock"].includes(String(requestedMode || "").toLowerCase());
+        const workerUrl = localSimulation ? "./service-worker.js?dev=1" : "./service-worker.js";
+        const hadController = !!navigator.serviceWorker.controller;
+        if (hadController) {
+          navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), { once: true });
+        }
+        navigator.serviceWorker.register(workerUrl, { updateViaCache: "none" })
+          .then((registration) => registration.update())
+          .catch((error) => console.error("[FORJA] Não foi possível atualizar o app offline:", error));
+      });
+    }
+  </script>
+</body>
+</html>

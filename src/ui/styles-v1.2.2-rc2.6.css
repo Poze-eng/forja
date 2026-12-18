@@ -1,0 +1,52 @@
+/* RC2.6 light-theme adjustments for surfaces that predate design tokens. */
+:root[data-theme="light"] .forja-modal-card,
+:root[data-theme="light"] .forja-modal-v2 .forja-modal-card,
+:root[data-theme="light"] .achv-popup-card {
+  color: var(--text);
+  background: var(--bg-1);
+  border-color: var(--border);
+  box-shadow: var(--shadow-3);
+}
+
+:root[data-theme="light"] .forja-modal-v2 .modal-close,
+:root[data-theme="light"] .profile-drawer-head .btn {
+  color: var(--text-secondary);
+}
+
+:root[data-theme="light"] .topbar {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+:root[data-theme="light"] .bottom-nav {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+:root[data-theme="light"] .topbar-mobile {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0));
+}
+
+:root[data-theme="light"] .profile-drawer-body .card,
+:root[data-theme="light"] .profile-drawer-body input,
+:root[data-theme="light"] .profile-drawer-body select,
+:root[data-theme="light"] .profile-drawer-body textarea {
+  color: var(--text);
+}
+
+:root[data-theme="light"] .profile-drawer-body input,
+:root[data-theme="light"] .profile-drawer-body select,
+:root[data-theme="light"] .profile-drawer-body textarea {
+  background-color: var(--bg-1);
+  border-color: var(--border-strong);
+}
+
+:root[data-theme="light"] .toast-info {
+  background: #e8f1fc;
+  color: #173f70;
+  border-color: rgba(29, 95, 172, 0.28);
+}
+
+:root[data-theme="light"] .toast-warn {
+  background: #fff3dc;
+  color: #663900;
+  border-color: rgba(168, 93, 0, 0.28);
+}

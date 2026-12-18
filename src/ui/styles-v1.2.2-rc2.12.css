@@ -1,0 +1,106 @@
+.nutrition-focus-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 20px;
+  border-color: color-mix(in srgb, var(--accent-2) 24%, var(--border));
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--accent-2) 9%, transparent), transparent 40%),
+    var(--bg-1);
+}
+
+.nutrition-focus-summary > div:first-child {
+  display: grid;
+  gap: 4px;
+}
+
+.nutrition-focus-summary strong {
+  color: var(--text);
+  font-size: 15px;
+}
+
+.nutrition-focus-summary-actions,
+.admin-user-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nutrition-focus-summary-actions .btn,
+.admin-user-actions .btn {
+  white-space: nowrap;
+}
+
+.page #s-personalization-options .choice,
+.profile-drawer-body #s-personalization-options .choice {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 52px;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.page #s-personalization-options .choice input,
+.profile-drawer-body #s-personalization-options .choice input {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.page #s-personalization-options .choice:focus-within,
+.profile-drawer-body #s-personalization-options .choice:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.page #s-personalization-options fieldset,
+.profile-drawer-body #s-personalization-options fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.page #s-personalization-options legend,
+.profile-drawer-body #s-personalization-options legend {
+  padding: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.admin-user-actions .danger {
+  color: var(--danger);
+}
+
+@media (max-width: 600px) {
+  .nutrition-focus-summary {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .nutrition-focus-summary-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nutrition-category-heading {
+    flex-direction: column;
+  }
+
+  .nutrition-category-heading .btn {
+    align-self: flex-start;
+  }
+
+  .admin-user-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

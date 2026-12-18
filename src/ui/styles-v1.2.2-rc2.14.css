@@ -1,0 +1,361 @@
+.idx.ring .ring-label {
+  color: var(--text, #17171a);
+}
+
+.muscle-focus-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.muscle-sheet-backdrop {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(10, 10, 13, .68);
+  backdrop-filter: blur(5px);
+}
+
+.muscle-sheet {
+  width: min(100%, 760px);
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 12px clamp(16px, 4vw, 28px) max(22px, env(safe-area-inset-bottom));
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: 24px 24px 0 0;
+  background: var(--bg-1);
+  box-shadow: 0 -20px 70px rgba(0, 0, 0, .32);
+  animation: muscle-sheet-rise .28s ease-out both;
+}
+
+.muscle-sheet-grabber {
+  width: 42px;
+  height: 4px;
+  margin: 0 auto 16px;
+  border-radius: 999px;
+  background: var(--text-tertiary);
+  opacity: .55;
+}
+
+.muscle-sheet header h2 {
+  max-width: 560px;
+  font-size: clamp(18px, 4.8vw, 24px);
+}
+
+.muscle-sheet-content {
+  display: grid;
+  grid-template-columns: minmax(170px, .75fr) minmax(230px, 1fr);
+  align-items: center;
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.muscle-map-preview {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--bg-2) 75%, transparent);
+}
+
+.forja-muscle-avatar {
+  display: block;
+  width: min(100%, 240px);
+  height: auto;
+  max-height: 290px;
+  overflow: visible;
+}
+
+.forja-muscle-avatar [fill="var(--accent, #ff6b1a)"] {
+  filter: drop-shadow(0 0 5px rgba(255, 107, 26, .55));
+  animation: muscle-pulse 1.7s ease-in-out infinite alternate;
+}
+
+.workout-exercise-focus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 0 16px;
+}
+
+.workout-exercise-focus .forja-muscle-avatar {
+  width: 116px;
+  max-height: 148px;
+}
+
+.muscle-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.muscle-map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.muscle-map-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.muscle-map-legend i.secondary {
+  background: rgba(255, 107, 26, .48);
+}
+
+.muscle-target-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.muscle-target-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--bg-2);
+  text-align: left;
+  cursor: pointer;
+}
+
+.muscle-target-chip.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.muscle-target-chip.selected span:last-child {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.muscle-sheet-actions {
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.muscle-sheet-paywall {
+  max-width: 420px;
+  margin: 12px auto 0;
+  text-align: center;
+}
+
+.muscle-sheet-paywall .muscle-map-preview {
+  max-width: 240px;
+  margin-inline: auto;
+  opacity: .55;
+}
+
+.ex-card.is-locked {
+  opacity: .68;
+}
+
+.ex-card.is-locked .ex-head {
+  cursor: not-allowed;
+}
+
+.ex-card.is-skipped {
+  opacity: .72;
+}
+
+.ex-locked-message {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.skip-exercise {
+  margin-top: 12px;
+}
+
+.rest-timer {
+  position: fixed;
+  z-index: 90;
+  left: max(14px, env(safe-area-inset-left));
+  bottom: max(92px, calc(env(safe-area-inset-bottom) + 78px));
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 112px;
+  height: 112px;
+  padding: 10px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--text);
+  background: var(--bg-1);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .25), 0 0 0 5px var(--accent-soft);
+}
+
+.rest-timer-toggle {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.rest-timer .label,
+.rest-timer-hint {
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+.rest-timer .time {
+  color: var(--accent);
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.rest-timer-options {
+  position: absolute;
+  left: calc(100% + 10px);
+  bottom: 0;
+  display: grid;
+  gap: 6px;
+  width: max-content;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-1);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .2);
+}
+
+.rest-timer-options[hidden] {
+  display: none;
+}
+
+.workout-share-custom-caption {
+  margin-top: 6px !important;
+  color: rgba(255, 255, 255, .92) !important;
+  font-size: 13px !important;
+  overflow-wrap: anywhere;
+}
+
+@keyframes muscle-sheet-rise {
+  from { transform: translateY(28px); opacity: .7; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes muscle-pulse {
+  from { opacity: .78; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forja-muscle-avatar [fill="var(--accent, #ff6b1a)"] {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .muscle-sheet-content {
+    grid-template-columns: minmax(110px, .65fr) minmax(150px, 1fr);
+    gap: 10px;
+  }
+
+  .muscle-sheet-content .forja-muscle-avatar {
+    max-height: 215px;
+  }
+
+  .muscle-target-list {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .muscle-target-chip {
+    min-height: 36px;
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+
+  .muscle-sheet-actions {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+
+  .muscle-sheet-actions .btn:first-child {
+    min-height: 44px;
+  }
+
+  .muscle-focus-summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .workout-exercise-focus {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 400px) {
+  .muscle-sheet-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .muscle-sheet-content .forja-muscle-avatar {
+    max-height: 180px;
+  }
+}
+
+.forja-calendar .cal-weekdays,
+.forja-calendar .cal-grid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.forja-calendar .cal-cell {
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .forja-calendar .cal-cell {
+    aspect-ratio: auto;
+  }
+}
+
+.page-progress .grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.page-progress .grid > * {
+  min-width: 0;
+}
+
+.page-progress canvas {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (min-width: 720px) {
+  .page-progress .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

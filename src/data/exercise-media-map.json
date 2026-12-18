@@ -1,0 +1,5 @@
+{
+  "_doc": "Mapeamento nome do exercício → mídia LOCAL em /public/exercises/. V1.1.1 P3: lista esvaziada por padrão para remover dependência de mídia externa. Adicione entradas conforme produzir vídeos/fotos próprios. Veja docs/EXERCISES.md.",
+  "_exemplo_imagem": { "imageUrl": "./public/exercises/agachamento.webp" },
+  "_exemplo_video":  { "videoUrl": "./public/exercises/agachamento.mp4", "imageUrl": "./public/exercises/agachamento-poster.webp" }
+}

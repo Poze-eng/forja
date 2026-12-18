@@ -1,0 +1,148 @@
+.admin-tabs {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scroll-behavior: smooth;
+  scroll-padding-inline: 12px;
+  touch-action: pan-x;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--bg-2);
+  padding: 8px 2px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-tabs .day-tab {
+  min-width: max-content;
+  scroll-snap-align: center;
+}
+
+.admin-tabs:focus-visible,
+.admin-tabs .day-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.admin-tabs::-webkit-scrollbar {
+  display: block;
+  height: 5px;
+}
+
+.admin-tabs::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.workout-share {
+  display: grid;
+  gap: 12px;
+}
+
+.workout-share-card {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: min(100%, 390px);
+  aspect-ratio: 4 / 5;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(255, 107, 26, .26), transparent 42%),
+    linear-gradient(145deg, #29262c, #111116 72%);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .28);
+}
+
+.workout-share-card > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.workout-share-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 20%, rgba(12, 12, 15, .58) 52%, rgba(12, 12, 15, .98));
+}
+
+.workout-share-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: clamp(16px, 5vw, 24px);
+  color: #fff;
+}
+
+.workout-share-brand {
+  color: #ff7a2f;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+
+.workout-share-brand span {
+  color: rgba(255, 255, 255, .78);
+  font-size: 10px;
+}
+
+.workout-share-content h3 {
+  margin: 8px 0 4px;
+  font-size: clamp(22px, 6vw, 30px);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.workout-share-content > p {
+  margin: 0;
+  color: rgba(255, 255, 255, .72);
+  font-size: 11px;
+}
+
+.workout-share-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.workout-share-metrics span {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.workout-share-metrics strong {
+  font-size: clamp(15px, 4.5vw, 21px);
+  overflow-wrap: anywhere;
+}
+
+.workout-share-metrics small {
+  color: rgba(255, 255, 255, .6);
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+@media (max-width: 600px) {
+  .admin-tabs {
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .workout-share .row {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .workout-share .row .btn {
+    width: 100%;
+  }
+}

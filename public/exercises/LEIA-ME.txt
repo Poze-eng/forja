@@ -1,0 +1,24 @@
+PUBLIC/EXERCISES — MÍDIAS DOS EXERCÍCIOS
+=========================================
+
+Esta pasta está VAZIA DE PROPÓSITO, pronta para receber as mídias
+na próxima etapa (ZIP separado por treinos, a ser enviado pelo dono).
+
+COMO VAI FUNCIONAR:
+1. Os arquivos de mídia serão soltos aqui (achatados nesta pasta,
+   mesmo que venham em subpastas por treino no ZIP).
+2. Cada arquivo será registrado em src/data/exercise-media-map.json
+   (chave = nome do exercício em PT-BR).
+3. O app passa a exibir as mídias locais automaticamente.
+   Nenhuma mudança de código é necessária.
+
+FORMATOS:
+- Imagem: .webp (preferido) / .png / .jpg — 800x450, até 80 KB
+- Vídeo:  .mp4 (H.264) / .webm — 720p, 5–10s, loop, sem áudio, até 6 MB
+- Nome do arquivo: minúsculas, sem acento, com hífens
+  Ex.: agachamento-livre.webp
+
+Enquanto esta pasta estiver vazia, o app usa o catálogo público
+wger (CC-BY-SA) como fallback. Nada quebra sem mídia.
+
+Guia completo: docs/TECNICO/EXERCISE_MEDIA.md
