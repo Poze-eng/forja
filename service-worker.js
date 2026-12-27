@@ -5,8 +5,8 @@
  * V1.2.2-RC1 — bump de versão força cache-bust dos assets
  * (CSS/JS/HTML) sem alterar estrutura ou domínios isentos.
  */
-// V1.2.2-RC2.14 — autenticacao reforcada, mapa muscular e treino visual.
-const VERSION = "forja-v1.2.2-rc2.14-onboarding1";
+// FORJA - LANÇAMENTO 2027 — identificador independente do nome do aplicativo.
+const VERSION = "forja-lancamento-2027-beta-2";
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-runtime`;
 const DEV_MODE = new URL(self.location.href).searchParams.get("dev") === "1";

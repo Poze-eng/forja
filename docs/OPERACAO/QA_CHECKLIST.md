@@ -2,7 +2,18 @@
 
 Use este roteiro antes de compartilhar com testadores. Para o smoke test sem serviços externos, execute `npm run serve` e abra `http://127.0.0.1:8080/?mode=local`. Checkout, auth Supabase e webhook só podem ser validados em staging com as respectivas credenciais.
 
-## RC2.14 — em preparação (não publicar)
+## FORJA - LANÇAMENTO 2027 — checklist atual
+
+- [ ] Antes do lançamento comercial, confirmar cadastro por email, onboarding completo e persistência com conta de QA.
+- [ ] Validar painel administrativo, recuperação de senha, checkout e webhook em ambiente de teste; confirmar o modo Stripe antes de qualquer compra.
+- [ ] Validar envio de email e configurações Auth/SMTP atuais sem expor segredos.
+- [ ] Testar instalação, atualização e funcionamento offline do PWA, além de dispositivos iOS e Android reais.
+- [ ] Após publicar esta organização, conferir o nome de lançamento, os assets e o Service Worker em produção.
+- [x] Em 27/12/2026, a correção de onboarding `cdb45e0` foi confirmada nos arquivos públicos; o PostgREST reconheceu as colunas de perfil usadas pelo app.
+
+## Histórico da RC2.14 — registros da preparação
+
+Os itens abaixo registram observações de rodadas anteriores e podem conter pendências já resolvidas ou informações que mudaram. Não representam o status atual sem nova verificação.
 
 - [ ] Configurar confirmação obrigatória de email no projeto Supabase e SMTP de entrega; testar signup, confirmação e login. Verificação remota em 2026-10-15: `Confirm email` está desligado e SMTP próprio ainda não está configurado.
 - [ ] Aplicar migration 011 e publicar `admin-dashboard`, `admin-manage-users` e `generate-workout`; testar acesso Admin com email confirmado e rejeição de conta sem confirmação.

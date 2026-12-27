@@ -167,6 +167,18 @@
     });
   }
 
+  function refreshNavigationLabels() {
+    const labels = new Map(navItems().map(({ route, label }) => [route, label]));
+    document.querySelectorAll("[data-nav]").forEach((button) => {
+      const label = labels.get(button.dataset.nav);
+      if (!label) return;
+      const text = button.querySelector(".label");
+      if (text) text.textContent = label;
+      else button.textContent = label;
+      if (button.hasAttribute("aria-label")) button.setAttribute("aria-label", label);
+    });
+  }
+
   function showFatalError(error) {
     const root = document.querySelector("#app");
     if (!root) return;
@@ -418,5 +430,5 @@
     renderRoute(user);
   }
 
-  Forja.ui = { render: scheduleRender, forceFullRender, refreshCurrentRoute };
+  Forja.ui = { render: scheduleRender, forceFullRender, refreshCurrentRoute, refreshNavigationLabels };
 })(window);

@@ -54,7 +54,7 @@
             <button class="btn ghost compact avatar-edit" id="s-photo" type="button" aria-label="Trocar foto">
               📷 ${photo ? "Trocar foto" : "Adicionar foto"}
             </button>
-            ${photo ? `<button class="btn ghost compact" id="s-photo-reposition" type="button">✥ Reposicionar</button>` : ""}
+            <button class="btn ghost compact" id="s-edit-profile" type="button">Editar perfil</button>
             <input type="file" id="s-photo-input" accept="image/*" hidden>
           </div>
 
@@ -114,7 +114,7 @@
         </div>
         <!-- V1.2.0 — Idioma + Preferências -->
         <section class="card mt-4">
-          <details class="language-options">
+          <details class="language-options" id="s-language-options">
             <summary class="language-options-summary">
               <span><span class="t-eyebrow">Idioma</span><strong>${escapeHtml(localeLabel(currentLocale))}</strong></span>
               <span class="language-options-chevron" aria-hidden="true">⌄</span>
@@ -483,10 +483,7 @@
       catch (e) { toast("Não foi possível abrir a galeria.", "error"); }
     });
 
-    // V1.2.1-beta.1 — Reposicionamento manual da foto (object-position).
-    query("#s-photo-reposition")?.addEventListener("click", () => {
-      openPhotoReposition(user, root);
-    });
+    query("#s-edit-profile")?.addEventListener("click", () => openEditProfile(user, root));
 
     query("#s-open-personal")?.addEventListener("click", () => {
       const url = new URL(global.location.href);
@@ -508,9 +505,8 @@
           option.classList.toggle("primary", active);
           option.classList.toggle("ghost", !active);
         });
-        queryAll(".language-options-summary strong").forEach((summary) => {
-          summary.textContent = localeLabel(b.dataset.locale);
-        });
+        const summary = query("#s-language-options .language-options-summary strong");
+        if (summary) summary.textContent = localeLabel(b.dataset.locale);
         toast("Idioma alterado.", "success");
       });
     });
@@ -553,6 +549,116 @@
   function refreshSettingsView() {
     if (Forja.profileDrawer?.isOpen?.()) Forja.profileDrawer.refresh();
     else Forja.ui?.refreshCurrentRoute?.();
+  }
+
+  function openEditProfile(user, settingsRoot) {
+    if (!Forja.modal?.open) {
+      toast("Não foi possível abrir a edição do perfil.", "error");
+      return;
+    }
+    let selectedPhoto = null;
+    let photoRequest = 0;
+    const modal = Forja.modal.open({
+      title: "Editar perfil",
+      maxWidth: 460,
+      html: `
+        <div class="profile-edit">
+          <div class="profile-avatar ${user.photoUrl ? "has-photo" : ""}" data-edit-photo-preview>
+            ${user.photoUrl
+              ? `<img src="${escapeHtml(user.photoUrl)}" alt="Foto atual" style="object-position:${escapeHtml(user.photoPos || "50% 50%")}">`
+              : `<span class="avatar-initials">${escapeHtml(initials(user.name, user.email))}</span>`}
+          </div>
+          <div class="row mt-3">
+            <button class="btn ghost compact" type="button" data-edit-select-photo>Selecionar nova foto</button>
+            ${user.photoUrl ? `<button class="btn ghost compact" type="button" data-edit-reposition>Reposicionar foto atual</button>` : ""}
+          </div>
+          <input type="file" accept="image/*" data-edit-photo-input hidden>
+          <label class="field mt-4">Nome
+            <input type="text" data-edit-name maxlength="100" value="${escapeHtml(user.name || "")}" placeholder="Digite seu nome aqui">
+          </label>
+          <p class="t-small t-muted mt-2">${escapeHtml(user.email)}</p>
+          <div class="row mt-3">
+            <button class="btn ghost compact" type="button" data-edit-preferences>Idioma e preferências</button>
+          </div>
+          <div class="row mt-4">
+            <button class="btn primary" type="button" data-edit-save>Salvar alterações</button>
+            <button class="btn ghost" type="button" data-edit-cancel>Cancelar</button>
+          </div>
+        </div>
+      `,
+    });
+    const dialog = modal.root;
+    const fileInput = dialog.querySelector("[data-edit-photo-input]");
+    const saveButton = dialog.querySelector("[data-edit-save]");
+    dialog.querySelector("[data-edit-select-photo]").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", async () => {
+      const file = fileInput.files?.[0];
+      fileInput.value = "";
+      if (!file) return;
+      const request = ++photoRequest;
+      saveButton.disabled = false;
+      if (!file.type.startsWith("image/")) {
+        toast("Escolha um arquivo de imagem válido.", "error");
+        return;
+      }
+      if (file.size > 2 * 1024 * 1024) {
+        toast("Foto muito grande (limite 2MB).", "error");
+        return;
+      }
+      saveButton.disabled = true;
+      try {
+        const dataUrl = await readFileAsDataURL(file);
+        const cropped = await cropProfilePhoto(dataUrl, 50, 50, 1);
+        if (request !== photoRequest) return;
+        selectedPhoto = cropped;
+        const preview = dialog.querySelector("[data-edit-photo-preview]");
+        preview.classList.add("has-photo");
+        preview.innerHTML = `<img src="${escapeHtml(cropped)}" alt="Prévia da nova foto">`;
+      } catch (error) {
+        if (request === photoRequest) {
+          console.error("[FORJA profile photo preview]", error);
+          toast("Não foi possível abrir essa foto. Tente outro arquivo.", "error");
+        }
+      } finally {
+        if (request === photoRequest) saveButton.disabled = false;
+      }
+    });
+    dialog.querySelector("[data-edit-cancel]").addEventListener("click", () => modal.close());
+    dialog.querySelector("[data-edit-preferences]").addEventListener("click", () => {
+      modal.close();
+      settingsRoot.querySelector("#s-tab-settings")?.click();
+      const language = settingsRoot.querySelector("#s-language-options");
+      if (language) language.open = true;
+    });
+    dialog.querySelector("[data-edit-reposition]")?.addEventListener("click", () => {
+      modal.close();
+      openPhotoReposition(user, settingsRoot);
+    });
+    saveButton.addEventListener("click", async () => {
+      const name = dialog.querySelector("[data-edit-name]").value.trim();
+      if (!name) {
+        toast("Digite seu nome antes de salvar.", "error");
+        return;
+      }
+      const updated = {
+        ...user,
+        name,
+        ...(selectedPhoto ? { photoUrl: selectedPhoto, photoPos: "50% 50%" } : {}),
+      };
+      saveButton.disabled = true;
+      saveButton.textContent = "Salvando...";
+      try {
+        await Forja.repository.saveUser(updated);
+        modal.close();
+        refreshSettingsView();
+        toast("Perfil atualizado.", "success");
+      } catch (error) {
+        console.error("[FORJA profile save]", error);
+        toast(error.message || "Não foi possível salvar o perfil.", "error");
+        saveButton.disabled = false;
+        saveButton.textContent = "Salvar alterações";
+      }
+    });
   }
 
   function openPhotoPreviewModal(user, dataUrl) {

@@ -1,14 +1,13 @@
 # FORJA — Plano de Lançamento
 
-**Versão:** 1.2.0 Launch Ready
-**Data:** junho/2026
+**Plano histórico:** preparado para 1.2.0 em junho/2026. Use o checklist operacional atual para o estado de FORJA - LANÇAMENTO 2027; as metas e datas abaixo são propostas, não comprovação de entrega.
 
 ---
 
 ## Fase 0 — Pre-launch (1 semana)
 
 ### Tarefas
-- [ ] QA completo via `QA_CHECKLIST_V1.2.0.md` em 3 dispositivos (iPhone, Android, desktop)
+- [ ] QA completo via `docs/OPERACAO/QA_CHECKLIST.md` em iPhone, Android e desktop
 - [ ] Configurar Supabase de produção (separado do dev)
 - [ ] Configurar Stripe modo live (test → live)
 - [ ] Configurar Resend para emails transacionais

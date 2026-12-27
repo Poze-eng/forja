@@ -1,7 +1,7 @@
 # FORJA — AI Architecture
 
-**Versão do documento:** 1.2.2-RC2.14 (em preparação; produção continua na RC2.13)
-**Status:** Edge Function e controles de cota/orçamento da RC2.13 estão publicados no Supabase. `OPENAI_API_KEY` ainda não está configurada; RC2.14 adiciona uma checagem de email confirmado no caminho Admin e depende de configurar confirmação/SMTP e aplicar migration 011 antes de publicar.
+**Versão de trabalho:** FORJA - LANÇAMENTO 2027, baseada na RC2.14.
+**Status:** o histórico remoto inclui a migration 011. A disponibilidade atual do provedor, dos secrets e dos fluxos autenticados não foi reconfirmada nesta organização; valide em QA antes de prometer IA generativa ou acesso administrativo.
 
 Este documento explica **onde a IA atua, quando, em quais telas, quais funções usam IA, quais usam heurísticas, fallbacks, custo estimado e fluxo completo** no FORJA.
 
@@ -201,4 +201,4 @@ Hoje: OpenAI. Para trocar (Anthropic, Gemini, modelo open-source via Together AI
 
 ---
 
-**Última atualização:** V1.2.2-RC2.14 (local, não publicado) — endurecimento do acesso administrativo pendente de configuração e aplicação no Supabase; chave OpenAI ainda pendente.
+**Última atualização:** 27/12/2026. A configuração de secrets e o estado de ativação da IA devem ser reconfirmados no Supabase; não coloque chaves no código ou em documentação.

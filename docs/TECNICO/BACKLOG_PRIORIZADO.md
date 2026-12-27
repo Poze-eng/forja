@@ -1,5 +1,7 @@
 # FORJA — Backlog priorizado por impacto x esforco
 
+> Registro histórico de planejamento. Para as pendências atuais, consulte `docs/OPERACAO/QA_CHECKLIST.md` e `docs/CRESCIMENTO/ROADMAP.md`; instruções sobre não publicar se referem à revisão da época.
+
 ## RC2.8 — publicação e acompanhamento (2026-10-15)
 
 ### Concluído

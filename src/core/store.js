@@ -14,6 +14,9 @@
     // UI / sessão
     selectedWorkoutDay: 0,
     activeWorkoutStartedAt: null,
+    activeWorkoutPausedAt: null,
+    activeWorkoutPausedMs: 0,
+    activeWorkoutNextAutoPauseSec: 10800,
     suggestionMap: {},
 
     // Dados

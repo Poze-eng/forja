@@ -4,6 +4,7 @@
  */
 window.ForjaConfig = {
   appName: "FORJA",
+  releaseName: "FORJA - LANÇAMENTO 2027",
   appUrl: "https://fitforja.netlify.app",
   build: "1.2.2-RC2.14",
   mode: "supabase", // "supabase" | "local" | "mock"
@@ -34,6 +35,7 @@ window.ForjaConfig = {
   supabase: {
     url: "https://ufhvsreykschoyxdtprg.supabase.co",
     anonKey: "sb_publishable_akaLLUDJ_v0jUmQaNoqdOg_efME-r_W",
+    atomicWorkoutCompletion: false, // Ativar somente após aplicar e validar a migration 013 em QA.
   },
 
   ai: {

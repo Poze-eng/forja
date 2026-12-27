@@ -1,31 +1,33 @@
-# 🚀 FORJA — Deploy e Publicação (passo a passo)
+# 🚀 FORJA - LANÇAMENTO 2027 — Deploy e publicação
 
-> Objetivo: sair do ZIP para um app público funcionando, **sem programar**. Tempo total estimado: 3–4h, pode dividir em dias.
-> Pré-requisito: ter rodado a Fase 1 do `COMECE_AQUI.md` (app funcionando local).
+> Em 27/12/2026, os principais arquivos da base RC2.14 com a correção de onboarding `cdb45e0` foram conferidos em `https://fitforja.netlify.app`. O nome e a organização **FORJA - LANÇAMENTO 2027** são locais até o próximo deploy.
 >
-> RC2.9 publicada no Netlify em 2026-10-15 (`https://fitforja.netlify.app`, deploy final `6ad0e6f0759f55d7174b9ceb`). Migrations 006 e 007 e Edge Function `admin-dashboard` estão aplicadas no Supabase. O ZIP de release deve usar `/` nos caminhos internos; a publicação final foi verificada com todos os 40 scripts HTTP 200. O checkout abriu, mas não exibiu indicação de modo TEST; não finalize compras até confirmar as chaves Stripe. O email de boas-vindas falhou com HTTP 502 e segue pendente, assim como QA em dispositivos físicos.
+> No projeto Supabase vinculado, o histórico remoto lista 001–011. As colunas da 004 e 012 foram conferidas em 27/12/2026; a 012 foi executada manualmente e **não está registrada no histórico**. Reconcilie o histórico com cuidado antes de executar `supabase db push`; não considere as migrations pendentes como não aplicadas apenas pelo número.
 >
-> Em 2026-12-27, as alterações aditivas das migrations 004 e 012 foram executadas via SQL no projeto vinculado e o cache PostgREST foi atualizado. A execução manual não registra automaticamente essas migrations no histórico do Supabase; confira o histórico antes de executar `supabase db push`.
+> O site estar no ar não confirma que checkout, emails, acesso administrativo ou fluxos autenticados funcionem. Valide o checklist e não faça compra de teste enquanto o modo Stripe não estiver confirmado.
 
 ---
 
-## Etapa 1 — Hospedar o app (30 min) · gratuito
+## Etapa 1 — Publicar atualização
 
-O FORJA é um site estático (sem build). Qualquer hospedagem estática serve.
+O FORJA é um site estático (sem build). O projeto existente no Netlify chama-se `fitforja`.
 
-### Opção A — Netlify (mais fácil, recomendada)
-1. Crie conta em [netlify.com](https://netlify.com) (grátis)
-2. No painel, arraste a **pasta inteira do projeto** para a área "Deploy"
-3. Pronto: você recebe uma URL tipo `forja.netlify.app`
-4. (Opcional) Em *Domain settings*, conecte um domínio próprio (ex.: `app.forja.app`, ~R$ 40/ano)
+1. Na raiz do projeto, execute `npm run test:onboarding`, `npm run test:onboarding-profile` e `npm run test:muscle-avatar`.
+2. Execute `npm run package:release`. O comando cria uma nova pasta e um ZIP em `dist/` sem substituir pacotes anteriores. Ele inclui somente o frontend e a configuração pública; não inclui docs, testes, migrations, funções ou ambientes locais.
+3. No [painel de deploys do projeto](https://app.netlify.com/projects/fitforja/deploys), envie o ZIP gerado para o projeto existente e aguarde **Published**.
+4. Confira `https://fitforja.netlify.app`, o onboarding, os scripts e o Service Worker. Para um navegador instalado, atualize-o e confira também o comportamento offline.
 
-### Opção B — Vercel
+Arquivos antigos em `dist/` são pacotes de versões anteriores; não os use para publicar a versão atual. Preserve-os até confirmar que já existe backup suficiente. O comando recusa arquivos ocultos, chaves e bancos locais dentro de `src/` ou `public/`, em vez de incluí-los acidentalmente.
+
+### Hospedagem alternativa
+
+#### Vercel
 1. Conta em [vercel.com](https://vercel.com) → *Add New Project* → importar pasta (via CLI `npx vercel` ou GitHub)
 
-### Opção C — GitHub Pages / Cloudflare Pages
+#### GitHub Pages / Cloudflare Pages
 Funciona igual: aponte para a raiz do repositório. Sem configuração de build.
 
-> ⚠️ **Depois de cada alteração em `config/app-config.js`, refaça o deploy** (arraste a pasta de novo no Netlify).
+> ⚠️ **Depois de cada alteração em `config/app-config.js`, gere um novo pacote e refaça o deploy** (Etapa 1).
 >
 > Ao enviar um ZIP manualmente, confirme que os caminhos internos usam `/` (por exemplo, `src/ui/styles.css`); ZIPs com `\` podem publicar o HTML enquanto deixam os assets inacessíveis.
 
@@ -34,7 +36,7 @@ Funciona igual: aponte para a raiz do repositório. Sem configuração de build.
 ## Etapa 2 — Backend Supabase (1–2h) · gratuito para começar
 
 1. Crie conta em [supabase.com](https://supabase.com) → *New Project* (região: São Paulo, se disponível)
-2. **Rodar as migrations** no painel Supabase → *SQL Editor* → cole e execute, **nesta ordem**:
+2. **Somente para um banco novo**, avalie as migrations em ordem. No projeto existente, siga a nota de histórico acima e não repita a configuração às cegas:
    - `supabase/migrations/001_initial_schema.sql`
    - `supabase/migrations/002_pro_schema.sql`
    - `supabase/migrations/003_usage_billing_rpc.sql`
@@ -42,6 +44,8 @@ Funciona igual: aponte para a raiz do repositório. Sem configuração de build.
    - `supabase/migrations/005_welcome_email_deliveries.sql` (tabela de idempotência dos emails; já aplicada no projeto atual).
    - `supabase/migrations/006_profile_goals.sql` (RC2.8; persiste objetivos múltiplos; confirmada aplicada em 2026-10-15. A migration 005 não deve ser substituída por este arquivo).
    - `supabase/migrations/007_admin_entitlements.sql` (aplicada em 2026-10-15; habilita limites PRO+ sem cobrança para emails na allowlist privada. As funções de quota só podem ser chamadas por usuários autenticados; o helper interno não é diretamente acessível. Para alterar a allowlist, use somente acesso `service_role`).
+   - `supabase/migrations/008_plan_exemptions_nutrition_setup.sql` a `011_require_verified_admin_emails.sql` (constam no histórico remoto).
+   - `supabase/migrations/012_onboarding_profile_details.sql` (colunas presentes após execução manual; não registrada no histórico remoto em 27/12/2026).
 3. **Pegar as chaves**: *Project Settings → API* → copie `Project URL` e `anon public key`
 4. **Conectar o app**: edite `config/app-config.js`:
    ```js
@@ -53,14 +57,14 @@ Funciona igual: aponte para a raiz do repositório. Sem configuração de build.
    ```bash
    supabase login
    supabase link --project-ref SEU-PROJECT-REF
-   supabase functions deploy   # publica as Edge Functions de supabase/functions/
+   supabase functions deploy NOME_DA_FUNCAO   # publique apenas após revisão e QA
    ```
    Para o painel global, `ADMIN_EMAILS` já está configurado e `admin-dashboard` foi publicada em 2026-10-15. Ela valida o JWT e a allowlist no servidor antes de consultar dados com service-role; nunca relaxe RLS nem coloque essa chave no app.
 7. **Configurar os segredos das functions** (*Edge Functions → Secrets* ou `supabase secrets set`):
    veja a lista completa no `.env.example` da raiz — `OPENAI_API_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY`, `WELCOME_FROM_EMAIL`, `WELCOME_APP_URL` e `CRON_SECRET`. Defina também `ADMIN_EMAILS` no Supabase para o painel seguro. `weekly-report` não executa sem `CRON_SECRET`.
 8. Refaça o deploy do app (Etapa 1) com a config nova. A RC2 já usa `mode: "supabase"` e força esse modo em hosts públicos; teste o simulador local apenas em `localhost` com `?mode=local`.
 
-> Sem a `OPENAI_API_KEY` o app continua funcionando: a geração de plano usa o **simulador local** automaticamente (fallback já embutido).
+> Quando o servidor informar que a integração de IA não está configurada ou disponível, pode ser usado o simulador local. Falhas de geração não devem ser apresentadas como sucesso; valide o comportamento com conta de QA.
 
 ---
 

@@ -1,6 +1,6 @@
 # 🤝 FORJA — Programa de Afiliados (documento único)
 
-> **Status: tracking de link JÁ FUNCIONA no app. Comissões: estrutura pronta, SQL pronto para rodar quando o Supabase estiver ativo.**
+> **Plano histórico:** o programa está desativado na configuração atual. As descrições de implementação, valores e regras abaixo precisam de verificação técnica e comercial antes de uso; não execute o SQL de exemplo em produção sem revisão e backup.
 > Este documento substitui e unifica os antigos `AFFILIATES.md` e `AFFILIATE_PROGRAM.md` (arquivados em `docs/_arquivo/`).
 
 ---

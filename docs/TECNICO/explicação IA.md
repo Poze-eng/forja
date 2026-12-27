@@ -68,16 +68,16 @@ O fluxo server-side está implantado, mas a chave do provedor ainda precisa ser 
 
 ## O que falta para ativar e validar IA real
 
-- Cadastrar `OPENAI_API_KEY` somente como secret no Supabase.
+- Verificar se `OPENAI_API_KEY` está configurada como secret no Supabase; se necessário, cadastrá-la sem expor seu valor.
 - Fazer uma geração controlada com conta de QA e conferir resultado, quota e custos reais do provedor.
 - Revisar o teto mensal padrão de US$ 10 se for necessário outro orçamento.
 
 ## Pontos de precisão ao apresentar o projeto
 
-- Até cadastrar a chave e validar uma geração de QA, diga que a IA real está pronta no servidor, mas ainda não está ativa para usuários.
-- Diga **“simulador local baseado em regras”** quando se referir ao comportamento ativo atual.
+- Até confirmar a configuração e validar uma geração de QA, não afirme que a IA real está ativa para usuários.
+- Diga **“simulador local baseado em regras”** quando se referir ao simulador.
 - A sugestão de carga e o 1RM são algoritmos determinísticos; não os apresente como chamadas a um LLM.
-- A Edge Function e as migrations 009/010 estão implantadas no Supabase; a chave OpenAI ainda não foi configurada.
+- A Edge Function e as migrations 009/010 foram implantadas; o estado atual da chave OpenAI não foi reconfirmado nesta revisão.
 - Um modelo pode sugerir uma programação de exercícios; não deve ser descrito como diagnóstico médico ou substituto de avaliação profissional.
 - Não prometa economia, precisão clínica ou resultados específicos sem medições e validação que sustentem essas afirmações.
 

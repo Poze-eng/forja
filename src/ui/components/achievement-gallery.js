@@ -266,5 +266,39 @@
     setTimeout(() => el.remove(), 200);
   }
 
-  Forja.achievementGallery = { open };
+  function openBadge(code, unlockedAt) {
+    const badge = Forja.gamification?.BADGES?.find((item) => item.code === code);
+    if (!badge) return false;
+    const date = new Date(unlockedAt);
+    const dateLabel = Number.isNaN(date.getTime()) ? "Data indisponível" : date.toLocaleString();
+    document.querySelector(".achv-detail")?.remove();
+    const el = document.createElement("div");
+    el.className = "achv-detail forja-modal";
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "true");
+    el.setAttribute("aria-label", `Conquista ${badge.title}`);
+    el.innerHTML = `
+      <div class="forja-modal-backdrop" data-close></div>
+      <div class="forja-modal-card">
+        <div class="row-between">
+          <p class="t-eyebrow">Conquista desbloqueada</p>
+          <button class="btn ghost compact" data-close type="button" aria-label="Fechar">✕</button>
+        </div>
+        <span class="achv-row-icon" aria-hidden="true">${badgeIcon(badge.code)}</span>
+        <h2 class="t-h2 mt-3">${escapeHtml(badge.title)}</h2>
+        <p class="t-body t-muted mt-2">${escapeHtml(badge.desc)}</p>
+        <p class="t-small t-muted mt-3">Requisito alcançado: ${escapeHtml(badge.desc)}</p>
+        <p class="t-small t-muted mt-1">Desbloqueada em ${escapeHtml(dateLabel)}</p>
+      </div>
+    `;
+    document.body.appendChild(el);
+    el.querySelectorAll("[data-close]").forEach((button) => button.addEventListener("click", () => close(el)));
+    requestAnimationFrame(() => {
+      el.classList.add("open");
+      el.querySelector("button[data-close]")?.focus();
+    });
+    return true;
+  }
+
+  Forja.achievementGallery = { open, openBadge };
 })(window);

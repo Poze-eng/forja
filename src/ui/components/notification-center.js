@@ -90,6 +90,7 @@
       body: String(item.body || "").slice(0, 240),
       createdAt: item.createdAt || new Date().toISOString(),
       read: false,
+      ...(item.achievementCode ? { achievementCode: String(item.achievementCode) } : {}),
     });
     if (data.items.length > 50) data.items.length = 50;
     save(user.email, data);
@@ -133,6 +134,7 @@
             <time class="t-small t-muted">${escapeHtml(formatDate(item.createdAt))}</time>
           </div>
           <p class="t-small t-muted mt-1">${escapeHtml(item.body || "")}</p>
+          ${item.achievementCode ? `<button class="btn ghost compact mt-2" type="button" data-notification-achievement="${escapeHtml(item.achievementCode)}">Ver conquista</button>` : ""}
         </div>
       </article>
     `).join("");
@@ -195,6 +197,11 @@
       close();
       Forja.router.go("calendar");
     });
+    host.querySelectorAll("[data-notification-achievement]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (openAchievement(user, button.dataset.notificationAchievement)) close();
+      });
+    });
     document.querySelectorAll("[data-action-shell='notifications']").forEach((button) => {
       button.setAttribute("aria-expanded", "true");
     });
@@ -211,5 +218,14 @@
     else open(user);
   }
 
-  Forja.notifications = { sync, unreadCount, list, markAllRead, add, updateBadge, toggle, close };
+  function openAchievement(user, code) {
+    const item = list(user).find((notification) => notification.achievementCode === code);
+    if (!item || !Forja.achievementGallery?.openBadge?.(code, item.createdAt)) {
+      Forja.utils.toast("Não foi possível abrir esta conquista.", "error");
+      return false;
+    }
+    return true;
+  }
+
+  Forja.notifications = { sync, unreadCount, list, markAllRead, add, updateBadge, toggle, close, openAchievement };
 })(window);

@@ -1,13 +1,19 @@
 {
   "name": "forja",
   "version": "1.2.2-RC2.14",
-  "description": "FORJA — Veja sua evolução acontecer. v1.2.2-RC2.14.",
+  "description": "FORJA - LANÇAMENTO 2027 — Veja sua evolução acontecer.",
   "private": true,
   "scripts": {
     "serve": "node scripts/serve.js",
     "test:muscle-avatar": "node tests/muscle-avatar.test.js",
     "test:onboarding": "node tests/onboarding.test.js",
     "test:onboarding-profile": "node tests/supabase-profile-mapping.test.js",
+    "test:admin-dashboard": "node tests/admin-dashboard.test.js",
+    "test:workout-timer": "node tests/workout-timer.test.js",
+    "test:achievement-notifications": "node tests/achievement-notifications.test.js",
+    "test:settings-profile": "node tests/settings-profile.test.js",
+    "test:workout-atomic": "node tests/workout-atomic.test.js",
+    "test:workout-atomic-ui": "node tests/workout-atomic-ui.test.js",
     "package:release": "node scripts/package-release.js",
     "cap:init": "npx cap init FORJA app.forja.mobile --web-dir .",
     "cap:add:android": "npx cap add android",
@@ -15,6 +21,7 @@
     "cap:sync": "npx cap sync"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
     "@capacitor/cli": "^7.0.0",
     "@capacitor/core": "^7.0.0"
   }

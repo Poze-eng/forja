@@ -1,9 +1,12 @@
-# FORJA
+# FORJA - LANÇAMENTO 2027
 
 > Veja sua evolução acontecer.
 
-**Versão de trabalho:** 1.2.2-RC2.8 · outubro/2026
-**Status:** RC2.7 é a última versão publicada. RC2.8 contém melhorias locais ainda não publicadas. A central de notificações funciona com eventos locais; push e alertas com o app fechado dependem de infraestrutura e configuração externas.
+**Nome desta versão de trabalho:** FORJA - LANÇAMENTO 2027
+**Base técnica:** 1.2.2-RC2.14, com correção de onboarding do commit `cdb45e0`.
+**Produção:** em 27/12/2026, os principais arquivos da base corrigida foram conferidos em `https://fitforja.netlify.app`. A organização e o novo nome de lançamento são alterações locais até o próximo deploy.
+
+O nome identifica a entrega, não significa que o lançamento comercial esteja aprovado. Cadastro confirmado, painel administrativo, pagamentos, emails e funcionamento em aparelhos reais ainda precisam de QA autenticado. Notificações locais não são push.
 
 > 👉 **Novo por aqui? Leia primeiro o [`COMECE_AQUI.md`](COMECE_AQUI.md)** — o manual-mestre com as 7 fases para colocar o app no ar.
 
@@ -56,7 +59,7 @@ forja/
 └── docs/                       # Documentação consolidada
     ├── OPERACAO/               # Deploy, painel admin, manual do dono, QA
     ├── CRESCIMENTO/            # GTM, lançamento, afiliados, beta, negociação
-    ├── TECNICO/                # Stripe, IA, exercícios, mídias, arquitetura
+    ├── TECNICO/                # Stripe, IA, exercícios, mídias e relatórios históricos
     └── _arquivo/               # Histórico de versões (consulta opcional)
 ```
 
@@ -71,12 +74,13 @@ forja/
 | `docs/OPERACAO/PAINEL_ADMIN.md` | Como acessar e usar o painel `#/admin` |
 | `docs/OPERACAO/MANUAL_DO_DONO.md` | Como operar o produto como dono |
 | `docs/OPERACAO/QA_CHECKLIST.md` | Validar antes de cada deploy |
+| `docs/OPERACAO/ESTADO_ATUAL.md` | Estado confirmado e bloqueios para beta |
 | `docs/CRESCIMENTO/AFILIADOS.md` | Programa de afiliados (documento único) |
 | `docs/CRESCIMENTO/GTM.md` + `LAUNCH_PLAN.md` | Estratégia de aquisição e lançamento |
 | `docs/CRESCIMENTO/PLANO_30_DIAS_BETA.md` | Roteiro do beta fechado |
 | `docs/TECNICO/STRIPE_SETUP.md` | Configuração de billing |
 | `docs/TECNICO/AI_ARCHITECTURE.md` | Onde a IA atua, custos, fallbacks |
-| `docs/TECNICO/RELATORIO_RC2.5.md` | Alterações, diagnóstico, QA e pendências da versão atual |
+| `docs/TECNICO/RELATORIO_RC2.5.md` | Relatório histórico da RC2.5 |
 | `docs/TECNICO/RELATORIO_RC2.5.1.md` | Correção de identidade, diagnóstico da conta Samara e limite de email |
 | `docs/TECNICO/RELATORIO_RC2.5.2.md` | Correção do retorno local nos links de confirmação de conta |
 | `docs/TECNICO/RELATORIO_RC2.6.md` | Tema, UX do drawer, painel admin, planos, IA e notificações |

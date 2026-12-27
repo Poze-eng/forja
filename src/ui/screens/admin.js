@@ -9,6 +9,14 @@
   const { escapeHtml } = Forja.utils;
   const UI = Forja.uiKit;
   let adminRefreshInFlight = false;
+  const USER_PAGE_SIZE = 25;
+  let userList = { owner: null, query: "", plan: "all", onboarding: "all", page: 0 };
+
+  function isConfiguredAdminEmail(email) {
+    const normalized = String(email || "").trim().toLowerCase();
+    return (global.ForjaConfig?.admins || [])
+      .some((allowed) => String(allowed).trim().toLowerCase() === normalized);
+  }
 
   // ---------- Permissão ----------
   function isAdmin(user) {
@@ -94,6 +102,9 @@
     }
 
     const state = Forja.store.state;
+    if (userList.owner !== user.email) {
+      userList = { owner: user.email, query: "", plan: "all", onboarding: "all", page: 0 };
+    }
     if (global.Forja.runtimeMode === "supabase" && !state.adminRemoteData) {
       const message = state.adminRemoteError || (state.adminRemoteLoading
         ? "Carregando dados globais com autorização segura…"
@@ -246,7 +257,9 @@
   function viewOverview(k) {
     return `
       <section class="grid grid-4">
-        ${UI.statCard({ label: "Usuários totais", value: k.totalUsers, delta: `${k.subscribers} assinantes` })}
+        <button class="admin-stat-button" type="button" data-admin-open-users aria-label="Ver usuários cadastrados">
+          ${UI.statCard({ label: "Usuários totais", value: k.totalUsers, delta: `${k.subscribers} assinantes` })}
+        </button>
         ${UI.statCard({ label: "Conversão Free→Paid", value: k.conversion + "%", delta: k.conversion >= 4 ? "saudável" : "abaixo da meta (4%)", deltaDir: k.conversion >= 4 ? "up" : "down" })}
         ${UI.statCard({ label: "Ativos 7d", value: k.active7, delta: `${k.active30} em 30d` })}
         ${UI.statCard({ label: "Retenção 30d", value: k.retention30 + "%", delta: k.retention30 >= 20 ? "ok" : "atenção", deltaDir: k.retention30 >= 20 ? "up" : "down" })}
@@ -275,13 +288,46 @@
     const productionNotice = global.Forja.runtimeMode === "supabase"
       ? `<p class="t-small t-muted mt-2">Lista global atualizada pelo endpoint administrativo com autorização no servidor.</p>`
       : "";
-    if (!users.length) return UI.emptyState({ icon: "👥", title: "Sem usuários", body: "Quando outros usuários se cadastrarem, aparecem aqui." });
+    const query = userList.query.trim().toLocaleLowerCase();
+    const filtered = users.filter((u) => {
+      const matchesQuery = !query || [u.name, u.email]
+        .some((value) => String(value || "").toLocaleLowerCase().includes(query));
+      const plan = u.isExempt ? "exempt" : u.tier && u.tier !== "free" ? "paid" : "free";
+      const onboarding = u.onboardingCompleted ? "complete" : "incomplete";
+      return matchesQuery && (userList.plan === "all" || userList.plan === plan)
+        && (userList.onboarding === "all" || userList.onboarding === onboarding);
+    });
+    const pageCount = Math.max(1, Math.ceil(filtered.length / USER_PAGE_SIZE));
+    userList.page = Math.min(userList.page, pageCount - 1);
+    const pageUsers = filtered.slice(userList.page * USER_PAGE_SIZE, (userList.page + 1) * USER_PAGE_SIZE);
     const sessionsByEmail = new Map();
     (state.sessions || []).forEach((s) => sessionsByEmail.set(s.email, (sessionsByEmail.get(s.email) || 0) + 1));
     return `
       <section class="card">
-        <h2 class="t-h2">Usuários (${users.length})</h2>
+        <h2 class="t-h2">Usuários (${filtered.length} de ${users.length})</h2>
         ${productionNotice}
+        <form id="ad-user-filters" class="row mt-3">
+          <label class="field">Nome ou email
+            <input name="query" type="search" value="${escapeHtml(userList.query)}" placeholder="Buscar usuário">
+          </label>
+          <label class="field">Plano
+            <select name="plan">
+              <option value="all" ${userList.plan === "all" ? "selected" : ""}>Todos</option>
+              <option value="free" ${userList.plan === "free" ? "selected" : ""}>Gratuito</option>
+              <option value="paid" ${userList.plan === "paid" ? "selected" : ""}>Pago</option>
+              <option value="exempt" ${userList.plan === "exempt" ? "selected" : ""}>Isento</option>
+            </select>
+          </label>
+          <label class="field">Onboarding
+            <select name="onboarding">
+              <option value="all" ${userList.onboarding === "all" ? "selected" : ""}>Todos</option>
+              <option value="complete" ${userList.onboarding === "complete" ? "selected" : ""}>Concluído</option>
+              <option value="incomplete" ${userList.onboarding === "incomplete" ? "selected" : ""}>Pendente</option>
+            </select>
+          </label>
+          <button class="btn ghost compact" type="submit">Filtrar</button>
+        </form>
+        ${filtered.length ? `
         <div class="scroll-x mt-3">
           <table style="width:100%;border-collapse:collapse;min-width:640px">
             <thead>
@@ -296,7 +342,7 @@
               </tr>
             </thead>
             <tbody>
-              ${users.map((u) => `
+              ${pageUsers.map((u) => `
                 <tr style="border-top:1px solid var(--border)">
                   <td style="padding:8px 6px">${escapeHtml(u.email)}</td>
                   <td style="padding:8px 6px"><span class="pill ${u.isExempt || (u.tier && u.tier !== "free") ? "brand" : ""}">${escapeHtml(u.isExempt ? "ISENTO" : String(u.tier || "free").toUpperCase())}</span></td>
@@ -319,6 +365,11 @@
             </tbody>
           </table>
         </div>
+        <div class="row mt-3">
+          <button class="btn ghost compact" data-admin-user-page="prev" type="button" ${userList.page === 0 ? "disabled" : ""}>Anterior</button>
+          <span>Página ${userList.page + 1} de ${pageCount}</span>
+          <button class="btn ghost compact" data-admin-user-page="next" type="button" ${userList.page + 1 >= pageCount ? "disabled" : ""}>Próxima</button>
+        </div>` : `<p class="t-body t-muted mt-3">Nenhum usuário encontrado.</p>`}
       </section>
     `;
   }
@@ -542,6 +593,22 @@
     });
     if (adminTabs) revealAdminTab(adminTabs.querySelector('[aria-selected="true"]')?.dataset.adminTab);
     document.querySelector("#ad-back")?.addEventListener("click", () => Forja.router.go("dashboard"));
+    document.querySelector("[data-admin-open-users]")?.addEventListener("click", () => activateAdminTab("users"));
+    document.querySelector("#ad-user-filters")?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      userList.query = form.elements.namedItem("query").value;
+      userList.plan = form.elements.namedItem("plan").value;
+      userList.onboarding = form.elements.namedItem("onboarding").value;
+      userList.page = 0;
+      Forja.ui?.refreshCurrentRoute?.();
+    });
+    document.querySelectorAll("[data-admin-user-page]").forEach((button) => {
+      button.addEventListener("click", () => {
+        userList.page = Math.max(0, userList.page + (button.dataset.adminUserPage === "next" ? 1 : -1));
+        Forja.ui?.refreshCurrentRoute?.();
+      });
+    });
     document.querySelectorAll("[data-admin-user-action]").forEach((button) => {
       button.addEventListener("click", async () => {
         const action = button.dataset.adminUserAction;
@@ -613,11 +680,6 @@
         throw new Error("A resposta do endpoint administrativo está incompleta.");
       }
 
-      function isConfiguredAdminEmail(email) {
-        const normalized = String(email || "").trim().toLowerCase();
-        return (global.ForjaConfig?.admins || [])
-          .some((allowed) => String(allowed).trim().toLowerCase() === normalized);
-      }
       Forja.store.set({
         adminRemoteData: { ...data, generatedAt: data.generatedAt || new Date().toISOString() },
         adminRemoteLoading: false,

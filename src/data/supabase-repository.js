@@ -350,6 +350,18 @@
     },
 
     async saveUser(user) {
+      if (global.ForjaConfig?.supabase?.atomicWorkoutCompletion === true) {
+        let keys;
+        try {
+          keys = Object.keys(global.localStorage);
+        } catch (error) {
+          console.error("[FORJA workout] Não foi possível consultar confirmações pendentes.", error);
+          throw new Error("Não foi possível verificar a finalização pendente neste dispositivo.");
+        }
+        if (keys.some((key) => key.startsWith(`forja:workout-completion:${user.id}:`))) {
+          throw new Error("Confirme o treino pendente antes de alterar o perfil ou o plano neste dispositivo.");
+        }
+      }
       const sb = getClient();
       const { error } = await sb.from("profiles").update(profileToDb(user)).eq("id", user.id);
       if (error) throw error;
@@ -384,6 +396,39 @@
         if (inserted.error) throw inserted.error;
       }
       try { await refreshQuotaStatus(); } catch (_) {}
+      return saved;
+    },
+
+    async completeWorkoutAtomic(pending) {
+      const user = Forja.store.currentUser();
+      if (!user || user.id !== pending.userId) throw new Error("A conta da finalização pendente não está conectada.");
+      const { data, error } = await getClient().rpc("complete_workout_atomic", {
+        p_session: sessionToDb(pending.session, user.id, user.email),
+        p_expected_plan: pending.expectedPlan,
+        p_completed_plan: pending.completedPlan,
+        p_streak: pending.streak,
+        p_keep_streak: pending.keepStreak,
+      });
+      if (error) {
+        if (error.message?.includes("WORKOUT_PLAN_CHANGED")) {
+          throw new Error("O plano mudou em outro dispositivo. Não repita o treino; entre em contato com o suporte para revisar a finalização pendente.");
+        }
+        throw error;
+      }
+      if (!data?.session || !data?.profile || data.session.user_id !== user.id ||
+          data.profile.id !== user.id || data.session.id !== pending.session.id) {
+        throw new Error("Resposta inválida ao confirmar o treino. Tente confirmar novamente.");
+      }
+      if (Forja.store.currentUser()?.id !== user.id) {
+        throw new Error("A conta mudou durante a confirmação. Entre novamente para confirmar o treino.");
+      }
+      const saved = sessionFromDb(data.session);
+      const profile = profileFromDb(data.profile);
+      Forja.store.patch((state) => {
+        const index = state.users.findIndex((item) => item.id === user.id);
+        if (index >= 0) state.users[index] = { ...state.users[index], ...profile };
+        state.sessions = [saved, ...state.sessions.filter((item) => item.id !== saved.id)];
+      });
       return saved;
     },
 

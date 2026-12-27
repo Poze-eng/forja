@@ -12,15 +12,21 @@
   const queue = [];
   let showing = false;
 
-  function celebrate(badge, opts = {}) {
-    if (!badge) return;
+  function notify(badge) {
+    if (!badge.code) return;
     const user = Forja.store?.currentUser?.();
     Forja.notifications?.add?.(user, {
-      id: `achievement:${badge.code || badge.title || "unlocked"}`,
+      id: `achievement:${badge.code}`,
       title: "Nova conquista desbloqueada",
       body: badge.title || "Você desbloqueou uma conquista.",
       createdAt: new Date().toISOString(),
+      achievementCode: badge.code,
     });
+  }
+
+  function celebrate(badge, opts = {}) {
+    if (!badge) return;
+    notify(badge);
     queue.push({ badge, opts });
     if (!showing) showNext();
   }
@@ -32,13 +38,18 @@
       celebrate(newlyUnlocked[0], opts);
       return;
     }
+    newlyUnlocked.forEach(notify);
     const names = newlyUnlocked.slice(0, 2).map((badge) => badge.title || "Nova conquista");
     const more = newlyUnlocked.length - names.length;
-    celebrate({
-      ...newlyUnlocked[0],
-      title: `${newlyUnlocked.length} conquistas desbloqueadas`,
-      desc: `${names.join(" · ")}${more ? ` e mais ${more}` : ""}`,
-    }, opts);
+    queue.push({
+      badge: {
+        ...newlyUnlocked[0],
+        title: `${newlyUnlocked.length} conquistas desbloqueadas`,
+        desc: `${names.join(" · ")}${more ? ` e mais ${more}` : ""}`,
+      },
+      opts,
+    });
+    if (!showing) showNext();
   }
 
   function showNext() {

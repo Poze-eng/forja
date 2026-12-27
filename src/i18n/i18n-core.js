@@ -45,6 +45,7 @@
     try {
       if (Forja.profileDrawer?.isOpen?.()) {
         Forja.profileDrawer.refresh?.();
+        Forja.ui?.refreshNavigationLabels?.();
       } else if (Forja.store?.state?.booted && Forja.ui?.forceFullRender) {
         Forja.ui.forceFullRender();
       }

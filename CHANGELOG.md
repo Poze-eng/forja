@@ -1,6 +1,22 @@
 # CHANGELOG
 
-## [1.2.2-RC2.14] — treino visual, foco muscular e endurecimento de autenticação (em preparação)
+## FORJA - LANÇAMENTO 2027 — organização
+
+- Etapa local de QA: percentual do treino atualizado por séries, pausa/retomada e descanso flutuante entre telas. A sessão ativa ainda não sobrevive ao recarregamento, e a gravação remota precisa de tratamento transacional.
+- Falhas ao salvar séries restauram os dados anteriores e apresentam aviso; uma seleção de foto inválida cancela a prévia anterior ainda em processamento.
+- O descanso flutuante ajusta suas opções às bordas e mantém a posição inicial visível em telas baixas.
+- Preparada migration local para finalização transacional com teste em PostgreSQL isolado. A integração no frontend permanece desativada e a migration não foi aplicada.
+- O teste transacional integra tela e repositório ao banco isolado e verifica recuperação após perda da resposta, sem duplicar sessão, histórico, cota ou XP; concorrência e privacidade continuam pendentes de validação.
+- Notificações individuais de conquistas e edição local de perfil foram adicionadas; persistência remota e tradução completa ainda exigem validação.
+- Usuários totais abre a lista administrativa, que ganhou filtros e paginação no navegador. A paginação no servidor e os comunicados reais continuam pendentes.
+- Nome de lançamento definido sem alterar o identificador do app ou a versão técnica 1.2.2-RC2.14.
+- Documentação operacional atualizada e histórico preservado; removida uma cópia idêntica do checklist antigo.
+- Empacotamento gera uma nova pasta e ZIP de frontend em `dist/`, sem sobrescrever versões anteriores e sem incluir docs, banco ou funções.
+- Em 27/12/2026, a base `cdb45e0` foi conferida no site público. O nome e a organização precisam de novo deploy; QA e integrações externas continuam sujeitos a validação.
+
+## [1.2.2-RC2.14] — histórico: treino visual, foco muscular e autenticação
+
+Os registros desta seção pertencem às rodadas originais e incluem observações feitas em momentos diferentes; consulte o checklist atual para a situação operacional.
 
 ### Added / Changed
 - Seletor de foco muscular em painel inferior responsivo, com avatar anatômico original, seleção de músculos e filtro do catálogo; o mapa e a curadoria personalizada são reservados a assinantes.

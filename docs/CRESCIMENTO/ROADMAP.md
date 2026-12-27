@@ -1,15 +1,16 @@
 # FORJA Roadmap
 
-**Em produção:** 1.2.2-RC2.13 (15/10/2026), publicada em `https://fitforja.netlify.app` (deploy `6ad12b56a962f014f878e9b6`). Permanecem pendentes validações autenticadas de conta/foto e IA, configuração da chave OpenAI, administração, checkout/webhook, persistência nutricional com conta de QA, email transacional e QA em dispositivos.
+**Versão de trabalho:** FORJA - LANÇAMENTO 2027, baseada na RC2.14. Em 27/12/2026, os principais arquivos da base com onboarding corrigido `cdb45e0` foram conferidos em `https://fitforja.netlify.app`. O novo nome e a organização ainda dependem de publicação.
 
-### V1.2.2-RC2.14 — em preparação (não publicar)
+**Prioridades atuais:** validar autenticação e onboarding reais, administração, checkout/webhook em teste, emails, PWA e dispositivos. O nome da versão não significa lançamento comercial aprovado.
+
+### Histórico — V1.2.2-RC2.14
 - Biblioteca: seletor inferior responsivo de músculos com avatar vetorial original, seleção de foco e filtro; funcionalidades de foco personalizadas ficam atrás da assinatura.
 - Treino: avatar muscular contextual, fluxo sequencial com um único exercício pulável e timer de descanso circular com controles acessíveis.
 - Conclusão: foto opcional, título/legenda editáveis, duração e horário no card compartilhável; foto de perfil com zoom e prévia circular.
 - Conquistas passam a criar notificações locais; abrir o sininho marca avisos como lidos.
 - Endurecimento Admin: exigir email confirmado na configuração Auth, nos endpoints privilegiados e nos entitlements do banco (migration 011).
-- Bloqueio de release: ainda faltam configurar confirmação/SMTP e aplicar/publicar alterações no Supabase; testar signup confirmado e acesso Admin com QA; validar os fluxos visuais e regressões.
-- Nenhum deploy realizado. Nenhum arquivo ou pasta foi apagado/movido sem prova de que está sem uso e fora de escopo.
+- As observações de configuração e bloqueio desta fase são históricas; o estado atual deve ser validado pelo checklist operacional.
 
 ### V1.2.2-RC2.13 — publicada
 - Persistência de foto do perfil e fluxo de exclusão da conta corrigidos; confirmação autenticada com conta de QA ainda pendente.

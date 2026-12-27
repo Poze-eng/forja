@@ -1,5 +1,7 @@
 # FORJA — Configuração do Stripe (P1)
 
+> Guia histórico de integração: confirme a configuração e os preços atuais antes de usar. Teste primeiro com chaves e produtos de teste; nunca publique secrets no frontend ou em documentação.
+
 ## 1. Onde inserir as chaves
 
 ### Frontend (`config/app-config.js`)

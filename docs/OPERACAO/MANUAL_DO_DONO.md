@@ -1,6 +1,6 @@
 # FORJA — Manual do dono do projeto
 
-> Versão pública: **V1.2.2-RC2.8** — publicada em `https://fitforja.netlify.app` em 15/10/2026. Há uma correção local pós-publicação de quota aguardando o próximo deploy.
+> Versão de trabalho: **FORJA - LANÇAMENTO 2027**, baseada na RC2.14. Em 27/12/2026, a correção de onboarding `cdb45e0` foi conferida no site `https://fitforja.netlify.app`; o novo nome e a organização ainda dependem de deploy.
 > Pendências antes de ampliar a disponibilidade: validar o painel com sessão admin autenticada, checkout/webhook em modo de teste, entrega do email após configuração do domínio/DNS/Resend e QA em dispositivos reais. Consulte `COMECE_AQUI.md`.
 
 ---
@@ -68,11 +68,11 @@ Tempo total: ~1h20.
 ### 3.2 Configurar produção
 
 1. **Supabase** — confirmar o projeto de staging/produção (separado do dev):
-   - Rodar as migrations 001–003 em ordem e depois a 004 da RC2 para persistência de foto e variante do plano.
-   - Configurar RLS via SQL.
-   - Pegar `url` + `anonKey` e colar em `config/app-config.js`.
+   - Conferir o histórico e o schema antes de aplicar qualquer migration; a 012 foi executada manualmente e ainda não consta no histórico remoto.
+   - Preservar RLS e consultar o guia de deploy antes de mudanças no banco.
+   - Usar somente a chave pública do projeto em `config/app-config.js`; segredos ficam no Supabase.
 
-2. **Stripe** — modo live:
+2. **Stripe** — confirmar o modo de teste antes de qualquer compra:
    - Criar produtos para PRO Mensal, PRO Anual, PRO+ Mensal, PRO+ Anual.
    - Atualizar `priceId` em `config/app-config.js`.
    - Configurar webhook endpoint para `/functions/v1/stripe-webhook`.
@@ -87,8 +87,8 @@ Use o template `docs/CRESCIMENTO/BETA_RELEASE_TEMPLATE.md` para enviar via Whats
 
 ### 3.4 Publicar PWA
 
-- Build → upload para Vercel/Netlify
-- URL: `app.forja.app`
+- Gerar pacote e publicar no projeto Netlify existente; veja `DEPLOY_E_PUBLICACAO.md`.
+- URL atual: `https://fitforja.netlify.app`
 - Lighthouse: rodar e validar todas as métricas > 85.
 
 ### 3.5 Próximos 90 dias (consultar `docs/CRESCIMENTO/LAUNCH_PLAN.md`)
@@ -163,4 +163,4 @@ Acesse via `#/admin` ou PostHog:
 
 ---
 
-**Última atualização:** V1.2.2-RC2.8 · outubro/2026 (produção publicada; pendências externas listadas acima)
+**Última atualização:** 27/12/2026. Os resumos da V1.2.0 acima são históricos; use o checklist operacional para a situação atual.

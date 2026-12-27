@@ -23,6 +23,7 @@
                 <time class="t-small t-muted">${escapeHtml(new Date(item.createdAt).toLocaleDateString())}</time>
               </div>
               <p class="t-body t-muted mt-2">${escapeHtml(item.body)}</p>
+              ${item.achievementCode ? `<button class="btn ghost compact mt-3" type="button" data-notification-achievement="${escapeHtml(item.achievementCode)}">Ver conquista</button>` : ""}
             </article>
           `).join("") : UI.emptyState({
             icon: "🔔",
@@ -43,6 +44,9 @@
   function bind() {
     document.querySelector("#notifications-back")?.addEventListener("click", () => Forja.router.go("dashboard"));
     document.querySelector("#notifications-calendar")?.addEventListener("click", () => Forja.router.go("calendar"));
+    document.querySelectorAll("[data-notification-achievement]").forEach((button) => {
+      button.addEventListener("click", () => Forja.notifications.openAchievement(Forja.store.currentUser(), button.dataset.notificationAchievement));
+    });
     Forja.notifications.updateBadge(Forja.store.currentUser());
   }
 
