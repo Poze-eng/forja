@@ -13,88 +13,51 @@
   const UI = Forja.uiKit;
   const PER_PAGE = 24;
   let muscleSheetKeyHandler = null;
-  const MUSCLE_TARGETS = [
-    { key: "chest", label: "Peito", needles: ["peitoral", "chest", "pectoralis"] },
-    { key: "back", label: "Costas", needles: ["latíssimo", "romboide", "trapézio", "lombar", "costas", "back", "latissimus", "trapezius"] },
-    { key: "shoulders", label: "Ombros", needles: ["deltoide", "shoulder", "deltoid"] },
-    { key: "biceps", label: "Bíceps", needles: ["bíceps", "biceps", "braquial", "brachialis", "braquiorradial"] },
-    { key: "triceps", label: "Tríceps", needles: ["tríceps", "triceps"] },
-    { key: "quads", label: "Quadríceps", needles: ["quadríceps", "quadriceps"] },
-    { key: "hamstrings", label: "Posterior de coxa", needles: ["posterior de coxa", "hamstring"] },
-    { key: "glutes", label: "Glúteos", needles: ["glúteo", "glute"] },
-    { key: "calves", label: "Panturrilhas", needles: ["panturrilha", "calf", "calves"] },
-    { key: "abs", label: "Abdômen", needles: ["abdominal", "abdomen", "obliqu", "transverso"] },
-  ];
+  const MUSCLE_TARGETS = Forja.muscleAvatar.targets;
 
   function selectedMuscleTargets() {
     const value = Forja.store.state.libraryMuscleTargets;
     return Array.isArray(value) ? value : [];
   }
 
+  function muscleDraftTargets() {
+    const value = Forja.store.state.libraryMuscleDraft;
+    return Array.isArray(value) ? value : selectedMuscleTargets();
+  }
+
   function matchesMuscleTarget(ex, key) {
-    const target = MUSCLE_TARGETS.find((item) => item.key === key);
-    if (!target) return false;
-    const normalize = (value) => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    const hay = normalize([...detailedTargets(ex), ex.group || "", ...(ex.muscles || [])].join(" "));
-    return target.needles.some((needle) => hay.includes(normalize(needle)));
+    return Forja.muscleAvatar.matchesTarget(ex, key);
   }
 
-  function avatarSvg(user, keys, label = "Mapa muscular") {
-    const female = /femin/i.test(String(user?.profile?.sex || ""));
-    const primary = keys[0] || "";
-    const secondary = new Set(keys.slice(1));
-    const fill = (key) => key === primary
-      ? "var(--accent, #ff6b1a)"
-      : secondary.has(key) ? "rgba(255,107,26,.48)" : "transparent";
-    const base = "var(--bg-3, #34343b)";
-    return `
-      <svg class="forja-muscle-avatar ${female ? "is-female" : "is-male"}" viewBox="0 0 240 300" role="img" aria-label="${escapeHtml(label)}" focusable="false">
-        <g class="muscle-figure" transform="translate(0 0)">
-          <circle cx="72" cy="26" r="16" fill="${base}" />
-          <path d="${female ? "M62 44 Q46 44 42 57 L34 102 Q32 113 43 115 L49 83 L48 128 Q72 141 96 128 L95 83 L101 115 Q112 113 110 102 L102 57 Q98 44 82 44 Z" : "M57 44 Q42 43 34 55 L24 96 Q21 108 34 112 L43 80 L43 130 Q72 140 101 130 L101 80 L110 112 Q123 108 120 96 L110 55 Q102 43 87 44 Z"}" fill="${base}" />
-          <path d="M51 128 Q72 139 93 128 L99 178 Q93 187 84 184 L72 166 L60 184 Q51 187 45 178 Z" fill="${base}" />
-          <path d="${female ? "M47 179 Q59 184 71 179 L67 237 L61 288 L47 288 L50 239 L42 190 Z" : "M45 179 Q58 184 72 179 L68 237 L63 288 L48 288 L50 239 L39 190 Z"}" fill="${base}" />
-          <path d="${female ? "M73 179 Q85 184 97 179 L102 190 L94 239 L97 288 L82 288 L77 237 Z" : "M73 179 Q86 184 99 179 L105 190 L94 239 L97 288 L82 288 L77 237 Z"}" fill="${base}" />
-          <ellipse cx="53" cy="59" rx="10" ry="13" fill="${fill("shoulders")}" />
-          <ellipse cx="91" cy="59" rx="10" ry="13" fill="${fill("shoulders")}" />
-          <ellipse cx="67" cy="69" rx="10" ry="13" fill="${fill("chest")}" />
-          <ellipse cx="78" cy="69" rx="10" ry="13" fill="${fill("chest")}" />
-          <ellipse cx="36" cy="91" rx="7" ry="20" fill="${fill("biceps")}" />
-          <ellipse cx="108" cy="91" rx="7" ry="20" fill="${fill("biceps")}" />
-          <ellipse cx="34" cy="111" rx="6" ry="14" fill="${fill("triceps")}" />
-          <ellipse cx="110" cy="111" rx="6" ry="14" fill="${fill("triceps")}" />
-          <path d="M57 80 Q72 86 87 80 L85 112 Q72 121 59 112 Z" fill="${fill("abs")}" />
-          <path d="M48 137 Q60 145 71 141 L67 179 L51 184 L43 158 Z" fill="${fill("glutes")}" />
-          <path d="M73 141 Q84 145 96 137 L101 158 L93 184 L77 179 Z" fill="${fill("glutes")}" />
-          <path d="M46 187 L68 186 L63 234 L49 234 Z" fill="${fill("quads")}" />
-          <path d="M76 186 L98 187 L94 234 L79 234 Z" fill="${fill("quads")}" />
-          <path d="M49 235 L63 235 L60 271 L48 271 Z" fill="${fill("hamstrings")}" opacity=".65" />
-          <path d="M79 235 L94 235 L97 271 L84 271 Z" fill="${fill("hamstrings")}" opacity=".65" />
-          <ellipse cx="54" cy="279" rx="9" ry="8" fill="${fill("calves")}" />
-          <ellipse cx="90" cy="279" rx="9" ry="8" fill="${fill("calves")}" />
-          <path d="M132 44 Q151 43 159 55 L169 96 Q172 108 159 112 L150 80 L150 130 Q180 140 207 130 L207 80 L216 112 Q229 108 226 96 L216 55 Q208 43 189 44 Z" fill="${base}" />
-          <path d="M150 130 Q180 141 207 130 L212 178 Q204 187 192 184 L180 166 L164 184 Q152 187 147 178 Z" fill="${base}" />
-          <path d="M157 56 Q180 67 207 56 L205 111 Q180 122 154 111 Z" fill="${fill("back")}" />
-          <path d="M158 138 Q180 146 204 138 L211 166 L197 183 L180 170 L162 183 L147 166 Z" fill="${fill("glutes")}" />
-          <path d="M151 187 L174 186 L169 234 L153 234 Z" fill="${fill("hamstrings")}" opacity=".65" />
-          <path d="M185 186 L208 187 L204 234 L188 234 Z" fill="${fill("hamstrings")}" opacity=".65" />
-          <path d="M153 235 L169 235 L166 271 L151 271 Z" fill="${fill("calves")}" opacity=".65" />
-          <path d="M188 235 L204 235 L207 271 L192 271 Z" fill="${fill("calves")}" opacity=".65" />
-        </g>
-      </svg>
-    `;
+  function avatarSvg(keys, label = "Mapa muscular", options = {}) {
+    return Forja.muscleAvatar.render({}, {
+      selected: keys,
+      label,
+      view: options.view,
+      interactive: options.interactive ?? true,
+    });
   }
 
-  function avatarForExercise(ex, user) {
-    const targets = MUSCLE_TARGETS.filter((target) => matchesMuscleTarget(ex, target.key)).map((target) => target.key);
-    if (!targets.length) {
-      const group = String(ex.group || "").toLocaleLowerCase("pt-BR");
-      if (/peito/.test(group)) targets.push("chest");
-      else if (/costas/.test(group)) targets.push("back");
-      else if (/perna/.test(group)) targets.push("quads", "hamstrings");
-      else if (/braço/.test(group)) targets.push("biceps", "triceps");
-    }
-    return avatarSvg(user, targets.slice(0, 3), `Músculos trabalhados em ${ex.name}`);
+  function exerciseWithMuscleData(ex) {
+    const catalogExercise = Forja.workoutEngine.exerciseByName(ex.name) || {};
+    return {
+      ...catalogExercise,
+      ...ex,
+      primaryMuscles: ex.primaryMuscles?.length
+        ? ex.primaryMuscles
+        : catalogExercise.primaryMuscles || catalogExercise.muscles || [],
+      secondaryMuscles: ex.secondaryMuscles?.length
+        ? ex.secondaryMuscles
+        : catalogExercise.secondaryMuscles || [],
+    };
+  }
+
+  function muscleInfoForExercise(ex) {
+    return Forja.muscleAvatar.musclesForExercise(exerciseWithMuscleData(ex));
+  }
+
+  function avatarForExercise(ex) {
+    return Forja.muscleAvatar.render(exerciseWithMuscleData(ex), { label: `Músculos envolvidos em ${ex.name}` });
   }
 
   // ---------- Plano por nível (mantido) ----------
@@ -124,44 +87,11 @@
   // V1.2.0 — Estrutura muscular detalhada
   // Mapeia palavras-chave em alvos finos para enriquecer o catálogo wger/local.
   // Usa heurística sobre nome + músculos (se houver) + grupo geral.
-  const MUSCLE_DETAIL = {
-    "Peitoral superior":    ["inclinad", "incline"],
-    "Peitoral médio":       ["supino reto", "bench press", "crucifixo", "fly"],
-    "Peitoral inferior":    ["declinad", "decline", "dip", "mergulho"],
-    "Deltoide anterior":    ["desenvolvimento", "shoulder press", "front raise", "elevação frontal"],
-    "Deltoide lateral":     ["elevação lateral", "lateral raise"],
-    "Deltoide posterior":   ["crucifixo invertido", "face pull", "reverse fly", "rear delt"],
-    "Trapézio":             ["encolhimento", "shrug", "trapezi"],
-    "Romboides":            ["remada baixa", "low row", "remada cavalinho"],
-    "Latíssimo":            ["puxada", "pull", "lat", "barra fixa"],
-    "Lombar":               ["levantamento terra", "deadlift", "extensão lombar", "hyperextension", "good morning"],
-    "Bíceps":               ["rosca direta", "biceps curl", "rosca alternada"],
-    "Braquial":             ["rosca martelo", "hammer", "rosca scott"],
-    "Braquiorradial":       ["rosca martelo", "hammer", "rosca inversa"],
-    "Tríceps":              ["tríceps", "triceps", "pulley", "pushdown", "francês"],
-    "Antebraço":            ["rosca punho", "wrist curl", "antebraço"],
-    "Reto abdominal":       ["abdominal", "crunch", "sit-up", "abs"],
-    "Oblíquos":             ["oblíqu", "rotação", "russian twist", "wood chop"],
-    "Transverso abdominal": ["prancha", "plank", "vacuum", "hollow"],
-    "Quadríceps":           ["agachamento", "squat", "leg press", "afundo", "lunge", "extensão de pern"],
-    "Posterior de coxa":    ["stiff", "romeno", "romanian", "leg curl", "flexão de pern", "good morning"],
-    "Glúteo máximo":        ["hip thrust", "agachamento", "ponte", "kick back"],
-    "Glúteo médio":         ["abdução", "abductor", "elevação lateral de quadril"],
-    "Panturrilha":          ["panturrilha", "calf"],
-    "Adutores":             ["adução", "adductor"],
-    "Abdutores":            ["abdução", "abductor"],
-  };
-
   function detailedTargets(ex) {
-    const hay = [ex.name, ...(ex.aliases || []), ex.group, ex.instructions || ""]
-      .map((x) => String(x || "").toLowerCase()).join(" | ");
-    const out = [];
-    Object.entries(MUSCLE_DETAIL).forEach(([target, kws]) => {
-      if (kws.some((k) => hay.includes(k.toLowerCase()))) out.push(target);
-    });
-    // Fallback: usa grupo amplo se nada bateu
-    if (!out.length && ex.group) out.push(ex.group);
-    return out.slice(0, 4); // máximo 4 para não poluir
+    const muscles = Forja.muscleAvatar.musclesForExercise(ex);
+    return [...new Set([...muscles.primary, ...muscles.secondary])]
+      .map((key) => MUSCLE_TARGETS.find((target) => target.key === key)?.label)
+      .filter(Boolean);
   }
 
   // ---------- Grupos disponíveis (mantido) ----------
@@ -221,6 +151,8 @@
     const selectedGroups = getSelectedGroups();
     const selectedLevels = getSelectedLevels();
     const selectedMuscles = selectedMuscleTargets();
+    const draftMuscles = muscleDraftTargets();
+    const muscleView = Forja.store.state.libraryMuscleView === "back" ? "back" : "front";
     const page = Math.max(1, Number(Forja.store.state.libraryPage || 1));
     const all = applyFilters(q, selectedGroups, selectedLevels)
       .filter((ex) => selectedMuscles.length === 0 || selectedMuscles.some((key) => matchesMuscleTarget(ex, key)));
@@ -315,16 +247,21 @@
                 <button class="btn ghost compact icon-btn" type="button" data-muscle-close aria-label="Fechar seletor">✕</button>
               </header>
               ${hasMuscleAccess ? `
-                <p class="t-small t-muted mt-2">Selecione uma ou mais regiões. A cor forte indica o foco principal; a mais suave, regiões complementares.</p>
                 <div class="muscle-sheet-content">
-                  <div class="muscle-map-preview">${avatarSvg(user, selectedMuscles, "Mapa frontal e posterior dos músculos selecionados")}
-                    <div class="muscle-map-legend"><span><i class="primary"></i>Foco</span><span><i class="secondary"></i>Complementar</span></div>
+                  <div class="muscle-map-preview">
+                    <div class="muscle-view-control" role="group" aria-label="Vista do mapa muscular">
+                      <button type="button" data-muscle-view="front" aria-pressed="${muscleView === "front"}">Frente</button>
+                      <button type="button" data-muscle-view="back" aria-pressed="${muscleView === "back"}">Costas</button>
+                    </div>
+                    ${avatarSvg(draftMuscles, "Mapa muscular selecionável", { view: muscleView })}
+                    ${Forja.muscleAvatar.legend({}, { interactive: true, selected: draftMuscles })}
+                    <p class="muscle-map-note">O mapa não mede ativação muscular.</p>
                   </div>
                   <div class="muscle-target-list">
                     ${MUSCLE_TARGETS.map((target) => `
-                      <button type="button" class="muscle-target-chip ${selectedMuscles.includes(target.key) ? "selected" : ""}"
-                        data-muscle-target="${target.key}" aria-pressed="${selectedMuscles.includes(target.key)}">
-                        <span>${escapeHtml(target.label)}</span><span aria-hidden="true">${selectedMuscles.includes(target.key) ? "✓" : "+"}</span>
+                      <button type="button" class="muscle-target-chip ${draftMuscles.includes(target.key) ? "selected" : ""}"
+                        data-muscle-target="${target.key}" aria-pressed="${draftMuscles.includes(target.key)}">
+                        <span>${escapeHtml(target.label)}</span><span aria-hidden="true">${draftMuscles.includes(target.key) ? "✓" : "+"}</span>
                       </button>`).join("")}
                   </div>
                 </div>
@@ -334,7 +271,7 @@
                 </div>
               ` : `
                 <div class="muscle-sheet-paywall">
-                  <div class="muscle-map-preview">${avatarSvg(user, [], "Mapa muscular")}
+                  <div class="muscle-map-preview">${avatarSvg([], "Mapa muscular", { interactive: false })}
                   </div>
                   <h3 class="t-h3 mt-3">Seu treino, com foco em cada músculo</h3>
                   <p class="t-body t-muted mt-2">O mapa muscular e a seleção personalizada de exercícios fazem parte dos planos FORJA. O catálogo básico continua disponível nesta tela.</p>
@@ -576,11 +513,14 @@
     });
 
     document.querySelector("[data-muscle-open]")?.addEventListener("click", () => {
+      Forja.store.state.libraryMuscleDraft = [...selectedMuscleTargets()];
+      Forja.store.state.libraryMuscleView = "front";
       Forja.store.state.libraryChooserOpen = true;
       Forja.ui.refreshCurrentRoute();
     });
     const closeMuscleSheet = () => {
       Forja.store.state.libraryChooserOpen = false;
+      Forja.store.state.libraryMuscleDraft = null;
       Forja.store.state.libraryFocusConfirmed = true;
       if (muscleSheetKeyHandler) document.removeEventListener("keydown", muscleSheetKeyHandler);
       muscleSheetKeyHandler = null;
@@ -592,23 +532,41 @@
     });
     document.querySelector("[data-muscle-plans]")?.addEventListener("click", () => {
       Forja.store.state.libraryChooserOpen = false;
+      Forja.store.state.libraryMuscleDraft = null;
       Forja.router.go("billing");
     });
-    document.querySelectorAll("[data-muscle-target]").forEach((button) => {
+    document.querySelectorAll("[data-muscle-view][type=button]").forEach((button) => {
       button.addEventListener("click", () => {
-        const key = button.dataset.muscleTarget;
-        const selected = selectedMuscleTargets();
-        Forja.store.state.libraryMuscleTargets = selected.includes(key)
-          ? selected.filter((value) => value !== key)
-          : [...selected, key];
+        Forja.store.state.libraryMuscleView = button.dataset.muscleView;
         Forja.ui.refreshCurrentRoute();
       });
     });
+    const toggleDraftMuscle = (key) => {
+      if (!MUSCLE_TARGETS.some((target) => target.key === key)) return;
+      const selected = muscleDraftTargets();
+      Forja.store.state.libraryMuscleDraft = selected.includes(key)
+        ? selected.filter((value) => value !== key)
+        : [...selected, key];
+      Forja.ui.refreshCurrentRoute();
+    };
+    document.querySelectorAll("[data-muscle-target]").forEach((button) => {
+      button.addEventListener("click", () => toggleDraftMuscle(button.dataset.muscleTarget));
+    });
+    document.querySelectorAll(".muscle-sheet [data-muscle-region]").forEach((region) => {
+      region.addEventListener("click", () => toggleDraftMuscle(region.dataset.muscleRegion));
+      region.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        toggleDraftMuscle(region.dataset.muscleRegion);
+      });
+    });
     document.querySelector("[data-muscle-clear]")?.addEventListener("click", () => {
-      Forja.store.state.libraryMuscleTargets = [];
+      Forja.store.state.libraryMuscleDraft = [];
       Forja.ui.refreshCurrentRoute();
     });
     document.querySelector("[data-muscle-save]")?.addEventListener("click", () => {
+      Forja.store.state.libraryMuscleTargets = [...muscleDraftTargets()];
+      Forja.store.state.libraryMuscleDraft = null;
       Forja.store.state.libraryChooserOpen = false;
       Forja.store.state.libraryFocusConfirmed = true;
       Forja.store.state.libraryPage = 1;
@@ -651,5 +609,5 @@
   }
 
   Forja.screens = Forja.screens || {};
-  Forja.screens.library = { view, bind, avatarForExercise };
+  Forja.screens.library = { view, bind, avatarForExercise, muscleInfoForExercise };
 })(window);

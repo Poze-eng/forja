@@ -15,7 +15,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/129/Standing-biceps-curl-1.png",
     "videoUrl": "https://wger.de/media/exercise-video/95/ab770931-47d3-44fd-aef0-ac7a64c3b794.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 91,
@@ -31,7 +32,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/74/Bicep-curls-1.png",
     "videoUrl": "https://wger.de/media/exercise-video/91/483f4bff-e108-41f1-8e7b-0caf24952552.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Brachialis"
+    ]
   },
   {
     "id": 92,
@@ -47,7 +51,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/81/Biceps-curl-1.png",
     "videoUrl": "https://wger.de/media/exercise-video/92/8bfb917c-3d0d-49b9-8073-5d7e01c1b894.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Brachialis"
+    ]
   },
   {
     "id": 211,
@@ -63,7 +70,11 @@
     "imageUrl": null,
     "videoUrl": "https://wger.de/media/exercise-video/211/85f6eb25-a76c-409e-9af9-497794ac0dfb.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Shoulders",
+      "Chest"
+    ]
   },
   {
     "id": 272,
@@ -79,7 +90,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/86/Bicep-hammer-curl-1.png",
     "videoUrl": "https://wger.de/media/exercise-video/272/df069052-2173-4f24-855f-a0eebe729f24.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 275,
@@ -95,7 +107,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/138/Hammer-curls-with-rope-1.png",
     "videoUrl": "https://wger.de/media/exercise-video/275/af1fff93-eb58-4ba7-97a4-b38ee67853b4.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Brachialis"
+    ]
   },
   {
     "id": 803,
@@ -109,7 +124,8 @@
     "imageUrl": null,
     "videoUrl": "https://wger.de/media/exercise-video/803/99e0001f-217a-4b11-823c-014d24a5415e.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 465,
@@ -125,7 +141,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/193/Preacher-curl-3-1.png",
     "videoUrl": "https://wger.de/media/exercise-video/465/b64ca95b-c677-4f3b-bb50-f75edc81aa74.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 584,
@@ -141,7 +158,8 @@
     "imageUrl": null,
     "videoUrl": "https://wger.de/media/exercise-video/584/109e8d5d-62a4-40ad-8813-2ccef5bc751f.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 245,
@@ -157,7 +175,8 @@
     "imageUrl": null,
     "videoUrl": "https://wger.de/media/exercise-video/245/c253303e-9160-4f1f-b4fe-daf1e6c8661d.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 246,
@@ -173,7 +192,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/84/Lying-close-grip-triceps-press-to-chin-1.png",
     "videoUrl": "https://wger.de/media/exercise-video/246/75eb8c88-922e-45c5-8be3-ac073f62b63f.MP4",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 655,
@@ -189,7 +209,8 @@
     "imageUrl": null,
     "videoUrl": "https://wger.de/media/exercise-video/655/69e8c1e5-55b2-4da6-8166-092c24b16735.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 659,
@@ -205,7 +226,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/659/a60452f1-e2ea-43fe-baa6-c1a2208d060c.png",
     "videoUrl": "https://wger.de/media/exercise-video/659/1f2eb3b6-3185-429f-8330-26dc88f39aff.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 477,
@@ -221,7 +243,12 @@
     "imageUrl": null,
     "videoUrl": "https://wger.de/media/exercise-video/477/2e23bb52-2782-40c8-bf88-fa2d2e2a9a0d.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Shoulders",
+      "Biceps",
+      "Trapezius"
+    ]
   },
   {
     "id": 475,
@@ -237,7 +264,12 @@
     "imageUrl": "https://wger.de/media/exercise-images/475/b0554016-16fd-4dbe-be47-a2a17d16ae0e.jpg",
     "videoUrl": "https://wger.de/media/exercise-video/475/83067ffe-ccb9-4e22-8507-5131b211ce74.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Shoulders",
+      "Biceps",
+      "Trapezius"
+    ]
   },
   {
     "id": 512,
@@ -253,7 +285,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/512/b938437e-ff00-4679-9036-acb41bb28bbd.png",
     "videoUrl": "https://wger.de/media/exercise-video/512/fff4c294-93f0-4926-b3a2-bf59ad4afaa5.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 82,
@@ -267,7 +300,8 @@
     "imageUrl": null,
     "videoUrl": "https://wger.de/media/exercise-video/82/28b53647-27e7-47cf-8852-2ee666c8b628.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 222,
@@ -283,7 +317,8 @@
     "imageUrl": null,
     "videoUrl": "https://wger.de/media/exercise-video/222/245a824b-cd39-45f2-b251-2c0b7efead0d.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 348,
@@ -299,7 +334,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/148/lateral-dumbbell-raises-large-2.png",
     "videoUrl": "https://wger.de/media/exercise-video/348/de69928a-8a35-4096-821c-1f46de5e0e03.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 349,
@@ -315,7 +351,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/349/9d969203-9cb6-4d47-9c31-fef53bfe1de5.png",
     "videoUrl": "https://wger.de/media/exercise-video/349/9896d82e-d8b6-48af-bdd5-b8545dc523e9.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 567,
@@ -331,7 +368,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/123/dumbbell-shoulder-press-large-1.png",
     "videoUrl": "https://wger.de/media/exercise-video/567/64f33c19-1d96-4b7c-af17-6c6a4941c614.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 543,
@@ -347,7 +385,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/53/Shoulder-press-machine-2.png",
     "videoUrl": "https://wger.de/media/exercise-video/543/dbfd396b-1aab-4a64-a50b-2c31ff0a2cf7.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Triceps"
+    ]
   },
   {
     "id": 570,
@@ -363,7 +404,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/570/68b4a33f-40f1-4dda-b56c-a2e20ed13903.jpg",
     "videoUrl": "https://wger.de/media/exercise-video/570/bd1f14a3-9d2b-4ec0-b6b9-e82d739f7e60.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 575,
@@ -379,7 +421,10 @@
     "imageUrl": null,
     "videoUrl": "https://wger.de/media/exercise-video/575/a7d99f2b-86fc-433a-8ab1-83144c802296.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Triceps"
+    ]
   },
   {
     "id": 590,
@@ -395,7 +440,10 @@
     "imageUrl": null,
     "videoUrl": "https://wger.de/media/exercise-video/590/a325ae2e-686b-4a1f-aff2-ba37fa3fa157.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Calves"
+    ]
   },
   {
     "id": 622,
@@ -411,7 +459,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/622/9a429bd0-afd3-4ad0-8043-e9beec901c81.jpeg",
     "videoUrl": "https://wger.de/media/exercise-video/622/35b7b625-77fd-4c09-8c57-3ad0f2f23175.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Soleus"
+    ]
   },
   {
     "id": 73,
@@ -427,7 +478,11 @@
     "imageUrl": "https://wger.de/media/exercise-images/192/Bench-press-1.png",
     "videoUrl": "https://wger.de/media/exercise-video/73/2bdb390c-312c-4497-a722-5eed2c823e5a.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Shoulders",
+      "Triceps"
+    ]
   },
   {
     "id": 75,
@@ -443,7 +498,11 @@
     "imageUrl": "https://wger.de/media/exercise-images/97/Dumbbell-bench-press-1.png",
     "videoUrl": "https://wger.de/media/exercise-video/75/080c799b-8afd-4130-8d72-9cef0cd79f54.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Shoulders",
+      "Triceps"
+    ]
   },
   {
     "id": 194,
@@ -460,7 +519,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/194/34600351-8b0b-4cb0-8daa-583537be15b0.png",
     "videoUrl": "https://wger.de/media/exercise-video/194/d039ec90-474d-47a9-a3ad-bf0b00828c82.MP4",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 538,
@@ -476,7 +536,11 @@
     "imageUrl": "https://wger.de/media/exercise-images/41/Incline-bench-press-1.png",
     "videoUrl": "https://wger.de/media/exercise-video/538/4349a6f6-4cee-4c09-828b-c5e7fc2c1ff1.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Shoulders",
+      "Triceps"
+    ]
   },
   {
     "id": 537,
@@ -492,7 +556,11 @@
     "imageUrl": "https://wger.de/media/exercise-images/16/Incline-press-1.png",
     "videoUrl": "https://wger.de/media/exercise-video/537/b9c937e9-daeb-42a9-be8e-7a77e368478c.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Shoulders",
+      "Triceps"
+    ]
   },
   {
     "id": 46,
@@ -508,7 +576,10 @@
     "imageUrl": null,
     "videoUrl": "https://wger.de/media/exercise-video/46/200d9889-322f-476a-a47b-f15a1a97934a.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Glutes"
+    ]
   },
   {
     "id": 802,
@@ -522,7 +593,11 @@
     "imageUrl": null,
     "videoUrl": "https://wger.de/media/exercise-video/802/85d1d7f8-c3c5-47e8-9b26-56896919e6e7.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Hamstrings",
+      "Calves"
+    ]
   },
   {
     "id": 205,
@@ -538,7 +613,10 @@
     "imageUrl": null,
     "videoUrl": "https://wger.de/media/exercise-video/205/c167ac34-ddbc-4e1b-8edf-1192e9d00e22.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Glutes"
+    ]
   },
   {
     "id": 206,
@@ -554,7 +632,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/113/Walking-lunges-1.png",
     "videoUrl": "https://wger.de/media/exercise-video/206/47a65c45-6fd1-4181-b71a-3a6c882e516b.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Glutes"
+    ]
   },
   {
     "id": 257,
@@ -570,7 +651,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/191/Front-squat-1-857x1024.png",
     "videoUrl": "https://wger.de/media/exercise-video/257/ad8ac7d9-b04d-415f-ae0e-837942ce2840.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Abs"
+    ]
   },
   {
     "id": 294,
@@ -586,7 +670,8 @@
     "imageUrl": null,
     "videoUrl": "https://wger.de/media/exercise-video/294/45bacf4b-1bb6-4d47-8bd1-9f00eddd4019.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 365,
@@ -602,7 +687,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/154/lying-leg-curl-machine-large-1.png",
     "videoUrl": "https://wger.de/media/exercise-video/365/becaf013-5044-40d0-bae9-7ed60c973737.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 366,
@@ -618,7 +704,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/117/seated-leg-curl-large-1.png",
     "videoUrl": "https://wger.de/media/exercise-video/366/43df4b79-d4c3-4fbf-bcb5-e0d825b84120.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 367,
@@ -634,7 +721,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/118/standing-leg-curls-large-1.png",
     "videoUrl": "https://wger.de/media/exercise-video/367/6c24960c-20ab-4ef9-90f8-cf53e630ccec.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 371,
@@ -653,7 +741,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/371/d2136f96-3a43-4d4c-9944-1919c4ca1ce1.webp",
     "videoUrl": "https://wger.de/media/exercise-video/371/6aae16b4-01b9-4eb4-935c-3250f84d2c59.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 375,
@@ -669,7 +758,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/130/Narrow-stance-hack-squats-1-1024x721.png",
     "videoUrl": "https://wger.de/media/exercise-video/375/effa7a81-dbdd-4014-83ee-ddf0fd835301.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 374,
@@ -685,7 +775,10 @@
     "imageUrl": null,
     "videoUrl": "https://wger.de/media/exercise-video/374/5336822a-7803-45b3-a880-f2bbf37a28f2.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Glutes"
+    ]
   },
   {
     "id": 507,
@@ -699,7 +792,10 @@
     "imageUrl": null,
     "videoUrl": "https://wger.de/media/exercise-video/507/307e7276-a14d-4ea0-b579-f5b0dbc6f5af.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Trapezius"
+    ]
   },
   {
     "id": 12,
@@ -715,7 +811,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/12/4a42cc6f-648d-40cc-a72a-c49dd47e1667.webp",
     "videoUrl": "https://wger.de/media/exercise-video/12/5148c579-5df2-4618-9a7b-a2e29ac4dd7d.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 341,
@@ -731,7 +828,10 @@
     "imageUrl": null,
     "videoUrl": "https://wger.de/media/exercise-video/341/0cbfeace-dda9-4166-8424-f51358e88a4f.MOV",
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Glutes"
+    ]
   },
   {
     "id": 1192,
@@ -747,7 +847,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1192/651a4535-8210-4dbd-8f06-61d95fdd9963.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1012,
@@ -763,7 +864,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/1012/8270fdb8-28f1-4eff-b410-af8642085b3f.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Brachialis"
+    ]
   },
   {
     "id": 1567,
@@ -779,7 +883,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1567/0a8c155c-a48e-47e8-9df3-e39f025c6cad.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 50,
@@ -795,7 +900,11 @@
     "imageUrl": "https://wger.de/media/exercise-images/50/695ced5c-9961-4076-add2-cb250d01089e.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Shoulders",
+      "Chest"
+    ]
   },
   {
     "id": 51,
@@ -812,7 +921,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/51/f1730f56-7aca-4566-8338-3e42b1bee6e1.webp",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Biceps"
+    ]
   },
   {
     "id": 76,
@@ -828,7 +940,11 @@
     "imageUrl": "https://wger.de/media/exercise-images/88/Narrow-grip-bench-press-1.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Shoulders",
+      "Chest"
+    ]
   },
   {
     "id": 94,
@@ -844,7 +960,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/94/6dee2f60-aea2-4f2d-9bf6-aef50c4f9483.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Brachialis"
+    ]
   },
   {
     "id": 1109,
@@ -861,7 +980,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1109/00b0a0bf-c14a-4f13-bb14-62c09030a1aa.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1223,
@@ -877,7 +997,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1223/bf20836a-23b0-4f50-8b98-cfdd97684527.webp",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1190,
@@ -893,7 +1014,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1190/c05818bf-1c81-46df-9f24-42e354265388.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 197,
@@ -909,7 +1031,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/83/Bench-dips-1.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1226,
@@ -925,7 +1048,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1226/a6154dbd-67a0-4a36-8748-0f5af3865e83.jpg",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1225,
@@ -941,7 +1065,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1225/39a0b7e7-9780-425d-84f5-56d10d1690ac.gif",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1217,
@@ -955,7 +1080,12 @@
     "imageUrl": "https://wger.de/media/exercise-images/1217/590e65db-de60-4727-b7eb-55f80af56043.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Shoulders",
+      "Abs",
+      "Triceps"
+    ]
   },
   {
     "id": 1000,
@@ -969,7 +1099,11 @@
     "imageUrl": "https://wger.de/media/exercise-images/1000/553266a8-a972-48c5-a014-b12afac66f65.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Shoulders",
+      "Chest"
+    ]
   },
   {
     "id": 1333,
@@ -983,7 +1117,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1333/89f43354-32e3-473a-9bcf-caca51f1a8e3.webp",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1298,
@@ -999,7 +1134,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1298/ec4b83ec-5a8f-4303-9050-99ec4389bc2a.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1738,
@@ -1015,7 +1151,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/1738/0529acdf-ede8-42a2-a3e5-8d0c57b7a0e1.jpg",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Biceps"
+    ]
   },
   {
     "id": 1519,
@@ -1031,7 +1170,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1519/fab7f641-27d4-40b5-8edd-1a0a137bfd94.gif",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1448,
@@ -1048,7 +1188,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1448/2184e68c-32b5-413f-a7c1-4a2d1bb98c35.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1232,
@@ -1066,7 +1207,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1232/2b6de046-5806-49e3-bf36-b6fae16af021.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1233,
@@ -1084,7 +1226,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1233/d7d6f9e1-7834-4cca-bd3b-f9def33ff44d.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 912,
@@ -1102,7 +1245,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/912/e10a034f-6370-4dd6-b1c2-416b27844529.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 805,
@@ -1122,7 +1266,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/805/7a437824-e2cc-46e1-804a-674f0ea31d25.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1900,
@@ -1138,7 +1283,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/1900/a8243245-8f8f-4e2b-93ca-694d416cb11d.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Lats"
+    ]
   },
   {
     "id": 1336,
@@ -1154,7 +1302,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1336/ebf88217-df26-4ef7-94cb-f0c2220c6abe.webp",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1185,
@@ -1172,7 +1321,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1185/c5ca283d-8958-4fd8-9d59-a3f52a3ac66b.jpg",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1230,
@@ -1188,7 +1338,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1230/9fd1e2fd-f2c4-432d-b3ae-5e5f24085777.webp",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1231,
@@ -1204,7 +1355,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1231/b10457ce-5fa5-4d20-a32f-3c7100c6a9d9.webp",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 975,
@@ -1220,7 +1372,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/975/41d9267a-99bc-4e94-b1c4-0e39fe7a968f.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 285,
@@ -1239,7 +1392,12 @@
     "imageUrl": "https://wger.de/media/exercise-images/285/4141e8b2-d9f2-4597-8ef0-7768127fd0ec.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Obliquus externus abdominis",
+      "Abs",
+      "Serratus anterior"
+    ]
   },
   {
     "id": 983,
@@ -1253,7 +1411,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/983/16245344-9957-4a24-8d61-f9939ed5f964.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1615,
@@ -1267,7 +1426,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1615/7792295c-83b6-4ea8-9353-ce02f0ad2559.jpg",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1573,
@@ -1283,7 +1443,11 @@
     "imageUrl": "https://wger.de/media/exercise-images/1573/a9ab402b-61ef-4d60-b91a-df52bf7f41a9.jpg",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Obliquus externus abdominis",
+      "Serratus anterior"
+    ]
   },
   {
     "id": 41,
@@ -1299,7 +1463,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/41/34b37423-269f-43d4-9d29-d2a90eeaa6b4.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 958,
@@ -1315,7 +1480,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/958/947ac249-475d-44ed-bed3-8dc433374f59.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1572,
@@ -1331,7 +1497,11 @@
     "imageUrl": "https://wger.de/media/exercise-images/1572/3d14e761-a73d-49da-8804-f3016a7573ff.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Shoulders",
+      "Glutes"
+    ]
   },
   {
     "id": 977,
@@ -1349,7 +1519,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/977/3124c091-6395-4377-96c5-56048b627ceb.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 167,
@@ -1365,7 +1536,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/91/Crunches-1.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Serratus anterior"
+    ]
   },
   {
     "id": 1889,
@@ -1381,7 +1555,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1889/bc51ef67-0c12-4340-a36c-42ef722778dd.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 171,
@@ -1397,7 +1572,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/56/Decline-crunch-1.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 978,
@@ -1413,7 +1589,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/978/d3ffe51f-7eb8-4cc9-9eae-105847af3005.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Obliquus externus abdominis"
+    ]
   },
   {
     "id": 377,
@@ -1429,7 +1608,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/125/Leg-raises-2.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Serratus anterior"
+    ]
   },
   {
     "id": 979,
@@ -1445,7 +1627,11 @@
     "imageUrl": "https://wger.de/media/exercise-images/979/27097a3a-5749-428d-b94c-6082afe390f6.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Obliquus externus abdominis",
+      "Quads"
+    ]
   },
   {
     "id": 976,
@@ -1461,7 +1647,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/976/94649ea6-bf58-4fd9-90c1-b2ec96ee20cd.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 427,
@@ -1477,7 +1664,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/93/Decline-crunch-1.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1194,
@@ -1496,7 +1684,11 @@
     "imageUrl": "https://wger.de/media/exercise-images/1194/074e1766-4208-4a67-a211-9721772d99b0.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Chest",
+      "Triceps"
+    ]
   },
   {
     "id": 458,
@@ -1513,7 +1705,12 @@
     "imageUrl": "https://wger.de/media/exercise-images/458/b7bd9c28-9f1d-4647-bd17-ab6a3adf5770.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Biceps",
+      "Quads",
+      "Triceps"
+    ]
   },
   {
     "id": 1091,
@@ -1533,7 +1730,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/1091/50c8912d-54ef-46c9-99d1-633b6196aa1e.jpg",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Lats"
+    ]
   },
   {
     "id": 1105,
@@ -1549,7 +1749,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/1105/36776818-799a-40bf-9eca-aebb3aa5008f.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Obliquus externus abdominis"
+    ]
   },
   {
     "id": 576,
@@ -1565,7 +1768,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/176/Cross-body-crunch-1.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Abs"
+    ]
   },
   {
     "id": 959,
@@ -1585,7 +1791,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/959/53a5e008-bc31-4ee0-9463-69a858c2ec18.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1648,
@@ -1603,7 +1810,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1648/63ae02d6-6dd9-4e9e-84da-d4905e78a33c.jpg",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 81,
@@ -1619,7 +1827,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/81/a751a438-ae2d-4751-8d61-cef0e9292174.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 83,
@@ -1635,7 +1844,11 @@
     "imageUrl": "https://wger.de/media/exercise-images/109/Barbell-rear-delt-row-1.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Shoulders",
+      "Biceps"
+    ]
   },
   {
     "id": 84,
@@ -1654,7 +1867,11 @@
     "imageUrl": "https://wger.de/media/exercise-images/110/Reverse-grip-bent-over-rows-1.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Shoulders",
+      "Biceps"
+    ]
   },
   {
     "id": 1002,
@@ -1668,7 +1885,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1002/ddf91765-8045-4087-bece-de17f33332ce.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 154,
@@ -1684,7 +1902,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/181/Chin-ups-2.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 158,
@@ -1700,7 +1919,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/158/02e8a7c3-dc67-434e-a4bc-77fdecf84b49.webp",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 184,
@@ -1716,7 +1936,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/184/1709c405-620a-4d07-9658-fade2b66a2df.jpeg",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Glutes"
+    ]
   },
   {
     "id": 1639,
@@ -1733,7 +1956,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/1639/8927346e-f5ca-4795-bdf1-5ac9309401e7.webp",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Trapezius"
+    ]
   },
   {
     "id": 1087,
@@ -1747,7 +1973,12 @@
     "imageUrl": "https://wger.de/media/exercise-images/1087/d85f4e02-b20c-457c-bdfb-0b00e2d14150.jpg",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Calves",
+      "Quads",
+      "Trapezius"
+    ]
   },
   {
     "id": 1732,
@@ -1763,7 +1994,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/1732/d13b9adb-968e-4f73-95e6-b16690bcf616.jpg",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Trapezius"
+    ]
   },
   {
     "id": 301,
@@ -1779,7 +2013,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/128/Hyperextensions-1.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 828,
@@ -1796,7 +2031,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/828/2e959dab-f39b-4c7c-9063-eb43064ab5eb.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1283,
@@ -1814,7 +2050,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1283/e7262f70-7512-408a-8d00-4c499ef632fc.jpg",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1003,
@@ -1828,7 +2065,11 @@
     "imageUrl": "https://wger.de/media/exercise-images/1003/772d6e47-3865-4944-9255-7435d0b06782.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Quads",
+      "Trapezius"
+    ]
   },
   {
     "id": 394,
@@ -1846,7 +2087,11 @@
     "imageUrl": "https://wger.de/media/exercise-images/143/Cable-seated-rows-2.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Biceps",
+      "Brachialis"
+    ]
   },
   {
     "id": 1348,
@@ -1860,7 +2105,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1348/a3769120-2445-49f2-97d3-afc1238bfc2a.webp",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1635,
@@ -1876,7 +2122,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1635/b8c34e3a-7474-41ea-99e3-8d7fdb1e12d6.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1186,
@@ -1890,7 +2137,11 @@
     "imageUrl": "https://wger.de/media/exercise-images/1186/1987a039-cf35-437e-bbdc-40c53dd7d053.jpg",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Biceps",
+      "Trapezius"
+    ]
   },
   {
     "id": 1137,
@@ -1907,7 +2158,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1137/42f22229-c0a0-4bfc-aca6-66fe5e1ab10d.PNG",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 957,
@@ -1926,7 +2178,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/957/0fd94587-6021-4763-856e-7227f5fcba2a.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Lats"
+    ]
   },
   {
     "id": 484,
@@ -1942,7 +2197,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/161/Dead-lifts-2.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Biceps"
+    ]
   },
   {
     "id": 1634,
@@ -1958,7 +2216,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1634/9a4704d3-1b25-43e3-b244-3885f4d3db87.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 513,
@@ -1974,7 +2233,12 @@
     "imageUrl": "https://wger.de/media/exercise-images/106/T-bar-row-1.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Shoulders",
+      "Biceps",
+      "Brachialis"
+    ]
   },
   {
     "id": 1117,
@@ -1988,7 +2252,11 @@
     "imageUrl": "https://wger.de/media/exercise-images/1117/e74255c0-67a0-4309-b78d-2d79e6ff8c11.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Biceps",
+      "Trapezius"
+    ]
   },
   {
     "id": 921,
@@ -2004,7 +2272,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/921/2555c4c3-a84d-47db-b83b-cbf721f12e45.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1725,
@@ -2020,7 +2289,11 @@
     "imageUrl": "https://wger.de/media/exercise-images/1725/f0ebd44e-b8e1-400c-b598-ca371f3a07af.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Shoulders",
+      "Trapezius"
+    ]
   },
   {
     "id": 1098,
@@ -2036,7 +2309,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1098/fa5328a2-64cb-4afb-a283-b3d948ddaf3f.jpg",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1022,
@@ -2055,7 +2329,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1022/f74644fa-f43e-46bd-8603-6e3a2ee8ee2d.jpg",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1637,
@@ -2071,7 +2346,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1637/a1fbe83a-a3e5-49f6-a2c2-5d5b533c2be8.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1726,
@@ -2087,7 +2363,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1726/2e7e541b-5f55-405a-ae78-3e71b3f42db4.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1636,
@@ -2103,7 +2380,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1636/1bf3ee54-207c-4b53-b057-15adc1dd6128.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 915,
@@ -2119,7 +2397,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/915/fe8ebece-dff8-4700-b84c-9110e2e074f5.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1638,
@@ -2136,7 +2415,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1638/046c09b0-c35d-48d0-a552-39dd49f956d2.webp",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 79,
@@ -2152,7 +2432,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/79/da58dfbf-748a-461b-891e-3d6bc9cc4be2.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1745,
@@ -2168,7 +2449,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1745/9c92843a-6b90-428b-a868-9af4b11bad38.jpg",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1378,
@@ -2184,7 +2466,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1378/7c1fcf34-fb7e-45e7-a0c1-51f296235315.jpg",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 822,
@@ -2201,7 +2484,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/822/74affc0d-03b6-4f33-b5f4-a822a2615f68.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Triceps"
+    ]
   },
   {
     "id": 1901,
@@ -2217,7 +2503,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/1901/046f0f42-0ed5-48c5-a9ee-41de25e3b6a0.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Quads"
+    ]
   },
   {
     "id": 1556,
@@ -2235,7 +2524,13 @@
     "imageUrl": "https://wger.de/media/exercise-images/1556/a23c820b-e08b-4911-a6a4-80f16c15d2e0.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Hamstrings",
+      "Lats",
+      "Obliquus externus abdominis",
+      "Triceps"
+    ]
   },
   {
     "id": 1645,
@@ -2249,7 +2544,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1645/9e730259-1dcd-4b5e-b4cc-9ebc0cfda75c.webp",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1227,
@@ -2267,7 +2563,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1227/57415c3c-2963-4130-9f6f-79f6a96113b6.gif",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1835,
@@ -2284,7 +2581,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1835/ca4a0b7e-9fdd-4173-843a-f0392824abe1.jpg",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 256,
@@ -2300,7 +2598,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/256/b7def5bc-2352-499b-b9e5-fff741003831.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 907,
@@ -2317,7 +2616,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/907/f6121ac9-330e-4ed7-8219-91ce246bf871.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1007,
@@ -2331,7 +2631,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1007/757846d3-78e4-4068-bbca-62e567372c94.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1080,
@@ -2348,7 +2649,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/1080/c4bf7ba1-6058-4d14-928f-7187885d5d57.webp",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Triceps"
+    ]
   },
   {
     "id": 1744,
@@ -2364,7 +2668,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1744/cb9263c4-39fc-4261-8d30-a5d6d57841c1.jpg",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1654,
@@ -2380,7 +2685,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1654/aa724a58-b3b5-4522-b278-1155416236a5.jpg",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 418,
@@ -2394,7 +2700,11 @@
     "imageUrl": "https://wger.de/media/exercise-images/418/fa2a2207-43cb-4dc0-bc2a-039e32544790.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Trapezius",
+      "Triceps"
+    ]
   },
   {
     "id": 1893,
@@ -2410,7 +2720,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1893/7dbad19e-0616-41fd-9d7d-3e21649c0eea.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 478,
@@ -2426,7 +2737,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/478/70a2d72c-a822-45f3-8de2-54ea85951b84.jpg",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Glutes"
+    ]
   },
   {
     "id": 829,
@@ -2443,7 +2757,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/829/ad724e5c-b1ed-49e8-9279-a17545b0dd0b.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1338,
@@ -2459,7 +2774,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1338/9d157b4d-5af0-43c1-bd34-f52144ba1b54.webp",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 566,
@@ -2475,7 +2791,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/119/seated-barbell-shoulder-press-large-1.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 571,
@@ -2491,7 +2808,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/150/Barbell-shrugs-1.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 572,
@@ -2507,7 +2825,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/151/Dumbbell-shrugs-2.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1582,
@@ -2523,7 +2842,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1582/5094fe30-eea2-4269-b0de-4b8a20558fd7.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 916,
@@ -2539,7 +2859,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/916/9bf7555a-fec6-43a9-b343-aae496744e5e.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 1581,
@@ -2555,7 +2876,8 @@
     "imageUrl": "https://wger.de/media/exercise-images/1581/b71a6710-5798-4639-ac5a-22a2cdae2036.jpg",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": []
   },
   {
     "id": 694,
@@ -2572,7 +2894,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/694/119e6823-6960-4341-a9e1-aaf78d7fb57c.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Biceps"
+    ]
   },
   {
     "id": 693,
@@ -2589,7 +2914,10 @@
     "imageUrl": "https://wger.de/media/exercise-images/693/05c91bd2-7814-40b6-b2d1-51ae942b8321.png",
     "videoUrl": null,
     "source": "wger",
-    "license": "CC-BY-SA / wger"
+    "license": "CC-BY-SA / wger",
+    "secondaryMuscles": [
+      "Biceps"
+    ]
   }
 ];
 })(window);

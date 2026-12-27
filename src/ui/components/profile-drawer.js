@@ -98,7 +98,7 @@
     // em vez da rota cheia — tratado em onHashChange abaixo.
   }
 
-  function close() {
+  function close(options = {}) {
     if (!isOpen) return;
     const host = document.querySelector(".profile-drawer");
     if (host) {
@@ -114,7 +114,7 @@
     const st = Forja.store.state;
     const target = previousRoute || "dashboard";
     previousRoute = null;
-    if (st.route === "settings") {
+    if (!options.preserveRoute && st.route === "settings") {
       st.route = target;
       try { global.history.pushState(null, "", "#/" + target); } catch (_) {}
       try { Forja.ui?.refreshCurrentRoute?.(); } catch (_) {}
@@ -145,6 +145,7 @@
     global.addEventListener("hashchange", () => {
       const h = (global.location.hash || "").replace(/^#\/?/, "").split("?")[0];
       if (h === "settings" && !isOpen) open();
+      else if (h !== "settings" && isOpen) close({ preserveRoute: true });
     });
   }
 

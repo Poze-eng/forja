@@ -15,6 +15,9 @@
 
   function go(route, params = {}) {
     if (!ROUTES.includes(route)) return;
+    if (route !== "settings" && Forja.profileDrawer?.isOpen?.()) {
+      Forja.profileDrawer.close({ preserveRoute: true });
+    }
     // Aplica parâmetros sem disparar render duplo
     if (typeof params.day === "number") {
       Forja.store.state.selectedWorkoutDay = params.day;

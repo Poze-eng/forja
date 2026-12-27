@@ -82,6 +82,7 @@ while url:
             continue
         category = item.get('category', {}).get('name', 'Outros')
         muscles = [m.get('name_en') or m.get('name') for m in item.get('muscles', []) if m.get('name_en') or m.get('name')]
+        secondary_muscles = [m.get('name_en') or m.get('name') for m in item.get('muscles_secondary', []) if m.get('name_en') or m.get('name')]
         equipment = [e.get('name') for e in item.get('equipment', []) if e.get('name')]
         items.append({
             'id': item['id'],
@@ -92,6 +93,7 @@ while url:
             'level': 'Base',
             'instructions': description[:240] or 'Veja a mídia de apoio para execução.',
             'muscles': muscles[:4],
+            'secondaryMuscles': secondary_muscles[:4],
             'imageUrl': media_image,
             'videoUrl': media_video,
             'source': 'wger',

@@ -195,6 +195,10 @@
     const setsArray = Array.from({ length: ex.sets }).map((_, i) => logged[i] || null);
     const suggestion = Forja.store.state.suggestionMap?.[ex.id];
     const hasMedia = ex.media?.imageUrl || ex.media?.videoUrl;
+    const muscleInfo = Forja.screens.library?.muscleInfoForExercise?.(ex) || { primary: [], secondary: [] };
+    const muscleLabel = (key) => Forja.muscleAvatar?.targets?.find((target) => target.key === key)?.label;
+    const primaryMuscles = muscleInfo.primary.map(muscleLabel).filter(Boolean);
+    const secondaryMuscles = muscleInfo.secondary.map(muscleLabel).filter(Boolean);
     // V1.1.1 — Círculo de progresso por exercício (P1 da Spec)
     const pct = ex.sets > 0 ? Math.round((logged.length / ex.sets) * 100) : 0;
 
@@ -215,7 +219,14 @@
             : `
           <div class="workout-exercise-focus">
             ${Forja.screens.library?.avatarForExercise?.(ex, user) || ""}
-            <div><p class="t-eyebrow">Músculos trabalhados</p><p class="t-small t-muted">${escapeHtml(ex.name)}</p></div>
+            <div class="workout-exercise-muscles">
+              <p class="t-eyebrow">Músculos envolvidos</p>
+              ${primaryMuscles.length
+                ? `<p class="t-small"><strong>Primários:</strong> ${primaryMuscles.map(escapeHtml).join(" · ")}</p>`
+                : `<p class="t-small t-muted">Classificação primária indisponível.</p>`}
+              ${secondaryMuscles.length
+                ? `<p class="t-small t-muted"><strong>Auxiliares:</strong> ${secondaryMuscles.map(escapeHtml).join(" · ")}</p>` : ""}
+            </div>
           </div>
           ${hasMedia ? `
             <div class="ex-media">

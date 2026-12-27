@@ -4,21 +4,21 @@
 
   const baseExercises = [
     { name: "Agachamento livre", aliases: ["Slow Squat", "Bodyweight Squat HD"], group: "Pernas", equipment: "Barra", level: "Intermediário", instructions: "Desça com controle, mantenha o tronco firme e suba empurrando o chão." },
-    { name: "Supino reto", aliases: ["Chest Press", "Incline Bench Press - MP"], group: "Peito", equipment: "Barra", level: "Intermediário", instructions: "Escápulas encaixadas, pés firmes e barra controlada até a linha do peito." },
+    { name: "Supino reto", aliases: ["Chest Press", "Incline Bench Press - MP"], muscleSourceId: 73, group: "Peito", equipment: "Barra", level: "Intermediário", instructions: "Escápulas encaixadas, pés firmes e barra controlada até a linha do peito." },
     { name: "Remada curvada", aliases: ["Bent Over Rowing Reverse", "Long-Pulley (low Row)"], group: "Costas", equipment: "Barra", level: "Intermediário", instructions: "Coluna neutra, abdômen firme e puxada até a linha do umbigo." },
     { name: "Puxada alta", aliases: ["Lat Pulldown - Cross Body Single Arm", "Modified pulldown"], group: "Costas", equipment: "Máquina", level: "Iniciante", instructions: "Inicie pela escápula e puxe com os cotovelos, sem jogar o tronco para trás." },
-    { name: "Desenvolvimento", aliases: ["Overhead Press", "Single-arm dumbbell shoulder press"], group: "Ombros", equipment: "Halteres", level: "Intermediário", instructions: "Glúteos e abdômen ativos, cotovelos alinhados e subida sem compensar a lombar." },
+    { name: "Desenvolvimento", aliases: ["Overhead Press", "Single-arm dumbbell shoulder press"], muscleSourceId: 567, group: "Ombros", equipment: "Halteres", level: "Intermediário", instructions: "Glúteos e abdômen ativos, cotovelos alinhados e subida sem compensar a lombar." },
     { name: "Leg press", aliases: ["Leg Press", "Hack Squats"], group: "Pernas", equipment: "Máquina", level: "Iniciante", instructions: "Pés firmes na plataforma, lombar apoiada e joelhos acompanhando a ponta dos pés." },
     { name: "Rosca direta", aliases: ["Biceps Curls With Barbell", "Straight Bar Cable Curls"], group: "Braços", equipment: "Barra", level: "Iniciante", instructions: "Cotovelos fixos próximos ao tronco e subida sem balanço do quadril." },
     { name: "Tríceps na polia", aliases: ["Tricep Pushdown on Cable", "Triceps Pushdown"], group: "Braços", equipment: "Polia", level: "Iniciante", instructions: "Mantenha os cotovelos encaixados ao lado do corpo e finalize a extensão completa." },
     { name: "Prancha", aliases: ["Front Plank", "Plank Shoulder Taps"], group: "Core", equipment: "Peso corporal", level: "Iniciante", instructions: "Alinhe costelas, quadril e ombros, respirando sem perder a rigidez do centro." },
     { name: "Levantamento romeno", aliases: ["Dumbbell Romanian Deadlift", "Dumbbell Deadlift"], group: "Pernas", equipment: "Halteres", level: "Intermediário", instructions: "Quadril vai para trás, coluna neutra e halteres próximos da perna durante toda a descida." },
     { name: "Elevação lateral", aliases: ["Cable Lateral Raises (Single Arm)", "Schoulder Raise (Dumbbell)"], group: "Ombros", equipment: "Halteres", level: "Iniciante", instructions: "Suba com cotovelos levemente flexionados e controle a volta sem jogar o tronco." },
-    { name: "Face pull", aliases: ["Face Pulls"], group: "Ombros", equipment: "Polia", level: "Iniciante", instructions: "Puxe na direção do rosto, abrindo os cotovelos e mantendo o peito alto." },
+    { name: "Face pull", aliases: ["Face Pulls"], muscleSourceId: 222, group: "Ombros", equipment: "Polia", level: "Iniciante", instructions: "Puxe na direção do rosto, abrindo os cotovelos e mantendo o peito alto." },
     { name: "Afundo", aliases: ["Dumbbell Rear Lunge", "Bodyweight lunge HD"], group: "Pernas", equipment: "Halteres", level: "Iniciante", instructions: "Dê um passo para trás, desça em linha reta e mantenha o joelho da frente estável." },
     { name: "Hip thrust", aliases: ["Barbell Hip Thrust", "Dumbbell Hip Thrust"], group: "Pernas", equipment: "Barra", level: "Intermediário", instructions: "Queixo levemente recolhido, pés firmes e contração máxima de glúteos no topo." },
     { name: "Crucifixo no cabo", aliases: ["Cable Fly", "Machine chest fly"], group: "Peito", equipment: "Polia", level: "Intermediário", instructions: "Peito aberto, ombros para baixo e trajetória em arco sem perder tensão." },
-    { name: "Panturrilha em pé", aliases: ["Double Leg Calf Raise"], group: "Panturrilhas", equipment: "Máquina", level: "Iniciante", instructions: "Suba no máximo da ponta do pé e desça controlando o alongamento." },
+    { name: "Panturrilha em pé", aliases: ["Double Leg Calf Raise"], muscleSourceId: 622, group: "Panturrilhas", equipment: "Máquina", level: "Iniciante", instructions: "Suba no máximo da ponta do pé e desça controlando o alongamento." },
     { name: "Remada unilateral", aliases: ["Single arm row", "Unilateral Cable row"], group: "Costas", equipment: "Halteres", level: "Iniciante", instructions: "Apoie bem o tronco, estabilize a cintura escapular e puxe o cotovelo para trás." },
     { name: "Flexão de braço", aliases: ["Close-grip Press-ups"], group: "Peito", equipment: "Peso corporal", level: "Iniciante", instructions: "Corpo em linha reta, mãos firmes no chão e peito descendo em bloco." },
     { name: "Abdominal crunch", aliases: ["Crunches HD", "Weighted Crunch"], group: "Core", equipment: "Peso corporal", level: "Iniciante", instructions: "Feche as costelas em direção ao quadril sem puxar o pescoço." },
@@ -56,10 +56,25 @@
     }) || null;
   }
 
+  function muscleSourceForExercise(exercise) {
+    const catalog = global.Forja?.wgerCatalog || [];
+    if (exercise.muscleSourceId) {
+      return catalog.find((item) => item.id === exercise.muscleSourceId) || null;
+    }
+    const candidates = [exercise.name, ...(exercise.aliases || [])].map(normalize);
+    return catalog.find((item) => {
+      const itemNames = [item.name, ...(item.aliases || [])].map(normalize);
+      return candidates.some((candidate) => itemNames.includes(candidate));
+    }) || null;
+  }
+
   function enrichExercise(exercise) {
     const media = mediaForExercise(exercise.name, exercise.aliases);
+    const muscleSource = muscleSourceForExercise(exercise);
     return {
       ...exercise,
+      primaryMuscles: exercise.primaryMuscles || exercise.muscles || muscleSource?.muscles || [],
+      secondaryMuscles: exercise.secondaryMuscles || muscleSource?.secondaryMuscles || [],
       media: media
         ? {
             imageUrl: media.imageUrl || null,
@@ -84,6 +99,8 @@
       level: exercise.level,
       instructions: exercise.instructions,
       aliases: exercise.aliases || [],
+      primaryMuscles: exercise.primaryMuscles || exercise.muscles || [],
+      secondaryMuscles: exercise.secondaryMuscles || [],
       media: exercise.media || null,
       sets,
       reps,
