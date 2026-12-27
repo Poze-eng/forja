@@ -33,7 +33,7 @@
         subtitle: "Vamos calibrar o tom e o estilo do app.",
         body: `
           <label class="field">Nome
-            <input id="onb-name" value="${escapeHtml(user.name || "")}" placeholder="Seu nome">
+            <input id="onb-name" type="text" autocomplete="name" value="${escapeHtml(user.name || "")}" placeholder="Digite seu nome aqui" required>
           </label>
           <div class="field mt-4">
             <span class="field-label">Sexo</span>
@@ -41,12 +41,12 @@
               ${[
                 ["Masculino", "Masculino"],
                 ["Feminino", "Feminino"],
-                ["Outro", "Prefiro não dizer"],
+                ["Outro", "Prefiro não informar"],
               ].map(([value, label]) => choiceButton(value, p.sex === value, label)).join("")}
             </div>
           </div>
         `,
-        validate: () => !!String(user.name || "").trim() && !!String(user.profile.sex || "").trim(),
+        validate: () => !!String(user.name || "").trim() && ["Masculino", "Feminino", "Outro"].includes(user.profile.sex),
         validationMessage: "Informe seu nome e selecione uma opção de sexo.",
       },
       {
@@ -293,22 +293,27 @@
       const previousStep = Number(user.onboardingStep || 0);
       user.onboardingStep = Math.max(0, previousStep - 1);
       button.disabled = true;
+      const nextButton = query("#onb-next");
+      if (nextButton) nextButton.disabled = true;
       try {
         await Forja.repository.saveUser(user);
       } catch (error) {
         user.onboardingStep = previousStep;
         toast(error.message || "Não foi possível voltar à etapa anterior.", "error");
         button.disabled = false;
+        if (nextButton) nextButton.disabled = false;
       }
     });
 
     query("#onb-next")?.addEventListener("click", async (event) => {
+      const btn = event.currentTarget;
+      if (btn.disabled) return;
       persistInputs(user, root);
       const s = steps(user);
       const idx = Number(user.onboardingStep || 0);
       if (!s[idx].validate()) return toast(s[idx].validationMessage || "Preencha os campos para continuar.", "error");
       const isLast = idx >= s.length - 1;
-      const btn = event.currentTarget;
+      const previousCompleted = user.onboardingCompleted;
       btn.disabled = true;
       btn.textContent = isLast ? "Analisando suas respostas..." : "Aguarde...";
       const backButton = query("#onb-back");
@@ -327,7 +332,9 @@
           await Forja.repository.saveUser(user);
         }
       } catch (e) {
-        toast(e.message, "error");
+        user.onboardingStep = idx;
+        user.onboardingCompleted = previousCompleted;
+        toast(e.message || "Não foi possível salvar suas respostas. Tente novamente.", "error");
         btn.disabled = false;
         btn.textContent = isLast ? "Gerar meu plano personalizado" : "Continuar";
         if (backButton) backButton.disabled = idx === 0;

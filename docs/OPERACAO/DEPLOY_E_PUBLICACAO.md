@@ -4,6 +4,8 @@
 > Pré-requisito: ter rodado a Fase 1 do `COMECE_AQUI.md` (app funcionando local).
 >
 > RC2.9 publicada no Netlify em 2026-10-15 (`https://fitforja.netlify.app`, deploy final `6ad0e6f0759f55d7174b9ceb`). Migrations 006 e 007 e Edge Function `admin-dashboard` estão aplicadas no Supabase. O ZIP de release deve usar `/` nos caminhos internos; a publicação final foi verificada com todos os 40 scripts HTTP 200. O checkout abriu, mas não exibiu indicação de modo TEST; não finalize compras até confirmar as chaves Stripe. O email de boas-vindas falhou com HTTP 502 e segue pendente, assim como QA em dispositivos físicos.
+>
+> Em 2026-12-27, as alterações aditivas das migrations 004 e 012 foram executadas via SQL no projeto vinculado e o cache PostgREST foi atualizado. A execução manual não registra automaticamente essas migrations no histórico do Supabase; confira o histórico antes de executar `supabase db push`.
 
 ---
 

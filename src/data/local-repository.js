@@ -134,7 +134,7 @@
       id: id("user"),
       email,
       password,
-      name: name?.trim() || email.split("@")[0],
+      name: name?.trim() || "",
       tier: "free",
       xp: 0,
       streak: 0,

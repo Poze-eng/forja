@@ -114,6 +114,15 @@ vm.runInNewContext(fs.readFileSync(repositoryPath, "utf8"), context);
   assert.equal(updatedProfile.preferences, "Sem circuito");
   assert.equal(updatedProfile.limitations, "sem saltos");
 
+  profileRow.full_name = email.split("@")[0];
+  profileRow.onboarding_step = 0;
+  profileRow.sex = null;
+  await repository.boot(context.window.Forja.store);
+  assert.equal(state.users[0].name, "");
+  profileRow.full_name = "Nome escolhido";
+  await repository.boot(context.window.Forja.store);
+  assert.equal(state.users[0].name, "Nome escolhido");
+
   console.log("supabase-profile-mapping: PASS");
 })().catch((error) => {
   console.error(error);

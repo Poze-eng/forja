@@ -20,10 +20,12 @@
 
   function profileFromDb(row) {
     if (!row) return null;
+    const suggestedName = String(row.email || "").split("@")[0];
+    const needsIdentity = !row.onboarding_completed && !row.onboarding_step && !row.sex;
     return {
       id: row.id,
       email: row.email,
-      name: row.full_name || row.email?.split("@")[0],
+      name: needsIdentity && row.full_name === suggestedName ? "" : (row.full_name || ""),
       tier: row.tier || "free",
       photoUrl: row.photo_url || null,
       photoPos: row.photo_pos || "50% 50%",
@@ -315,7 +317,7 @@
         email: normalizedEmail,
         password,
         options: {
-          data: { full_name: name?.trim() || normalizedEmail.split("@")[0] },
+          data: { full_name: name?.trim() || "" },
           emailRedirectTo: new URL("/", global.ForjaConfig.appUrl || global.location.href).toString(),
         },
       });

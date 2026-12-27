@@ -61,6 +61,7 @@ Use este roteiro antes de compartilhar com testadores. Para o smoke test sem ser
 - [ ] Validar botão “Ver planos” no drawer: deve fechar o drawer e abrir Planos; validar o sino nos breakpoints mobile/desktop, badge de não lidas, abertura da central e badge zerado.
 - [ ] Validar as opções manuais de conta e rotina dentro da engrenagem, inclusive salvar no drawer e no deep link `#/settings`; confirmar que formulários não interferem entre si.
 - [ ] Validar etapa de identidade no onboarding com nome + sexo masculino/feminino/outro; sexo deve aceitar uma única opção e permitir continuar sem erro falso.
+- [ ] Confirmar por email uma conta nova, informar nome e uma das três opções de sexo e concluir o onboarding; validar também nova tentativa após falha ao salvar.
 - [ ] Validar que multisseleção fica restrita a objetivos e histórico/modalidades; “Nenhum” em histórico é exclusivo.
 - [ ] Validar “← Voltar” e “Continuar” em todas as etapas, preservando as respostas após ida e volta.
 - [ ] Validar “Refazer onboarding” no drawer e na rota Conta: confirmar, fechar drawer, voltar à etapa 1 e persistir; cancelamento não deve alterar o usuário.

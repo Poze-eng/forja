@@ -6,6 +6,7 @@
   "scripts": {
     "serve": "node scripts/serve.js",
     "test:muscle-avatar": "node tests/muscle-avatar.test.js",
+    "test:onboarding": "node tests/onboarding.test.js",
     "test:onboarding-profile": "node tests/supabase-profile-mapping.test.js",
     "package:release": "node scripts/package-release.js",
     "cap:init": "npx cap init FORJA app.forja.mobile --web-dir .",
